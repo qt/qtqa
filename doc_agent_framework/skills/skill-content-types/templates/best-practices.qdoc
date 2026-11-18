@@ -1,0 +1,98 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: Best practices and performance guide
+    The Good Docs Project has no matching template. This template
+    takes the direct instructions of their "How-to" template and
+    the explanations of their "Concept" template
+    (https://gitlab.com/tgdp/templates), adapted to QDoc.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    How to use
+    - A best practices guide tells the reader what to do, what to
+      avoid, and why. A how-to covers one task, and a conceptual
+      article explains a mechanism. A best practices guide covers
+      several related design decisions, and each of its sections ends
+      with a recommendation.
+    - Each recommendation has three parts: the practice, the reason
+      for it, and code that shows the right way and the wrong way.
+      Introduce the two code blocks with "Do this:" and "Avoid this:".
+    - Recommended: support a performance claim with measurements when
+      they exist, and state the conditions of the measurement. The
+      reader can then compare the claim with their own case. Without
+      a measurement, the recommendation still needs its reason. "This
+      is faster" alone is not enough.
+    - File name: <module>-best-practices-<topic>.html.
+    - Add \ingroup best-practices, so that the page appears on the
+      \l{Best Practice Guides} page.
+
+    Quality checklist
+    [ ] The introduction states the scope and the readers
+    [ ] Each recommendation is a specific action that starts with a verb
+    [ ] Each recommendation gives its reason
+    [ ] Each practice shows the right code and the wrong code
+    [ ] Each performance claim states its conditions, with numbers where
+        measurements exist
+*/
+
+/*!
+\page {module}-best-practices-{topic}.html
+\title Best Practices for {Topic}
+\brief Recommendations for {topic}, with reasons and examples.
+\ingroup best-practices
+
+This guide gives recommendations for {topic}. It is for {developers
+who know the basics of the module and now design real
+applications}.
+
+It covers {the design decisions that the guide covers}. For how the
+mechanism works, see \l{Related conceptual article}. For single
+tasks, see \l{{Qt Module Name} How-Tos}.
+
+\section1 {Do the Recommended Thing}
+
+{The recommendation in one sentence, as an instruction.}
+
+{The reason: what goes wrong without it, and why this way is better.
+Give numbers when you have measurements, for example memory, frame
+times, or startup time, and state the conditions of the
+measurement.}
+
+Do this:
+
+\code
+{The right way}
+\endcode
+
+Avoid this:
+
+\code
+{The wrong or slow way}
+\endcode
+
+{Optional: one sentence about cases where the recommendation does
+not apply.}
+
+\section1 {Do the Next Recommended Thing}
+
+{Use the same pattern: the recommendation, the reason, the right
+code, and the wrong code. Put the most important recommendation
+first.}
+
+\section1 Performance Checklist
+
+{Optional. A short list of the recommendations that the reader can
+use to review their own code.}
+
+\list
+    \li {Recommendation 1, in one line}
+    \li {Recommendation 2, in one line}
+    \li {Recommendation 3, in one line}
+\endlist
+
+\sa {Related conceptual article}, {Related how-to},
+    {Relevant profiling or tooling page}
+*/

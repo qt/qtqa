@@ -1,0 +1,103 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: CMake command reference
+    Based on The Good Docs Project "Reference" template
+    (https://gitlab.com/tgdp/templates), adapted to QDoc and to Qt's
+    CMake command pages, such as qt-add-qml-module.html. For
+    command-line tools, use cli-tool-reference.qdoc.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    How to use
+    - A reference page describes the command. It does not teach how
+      to use it. Put advice about using the command in a how-to and
+      link to it.
+    - Document every argument: its name, its type or allowed values,
+      its default, and what it does.
+    - File name: qt-{command-name}.html. The page belongs to the
+      CMake commands group of the module.
+
+    Quality checklist
+    [ ] The synopsis shows the full signature
+    [ ] Each argument has its values, its default, and what it does
+    [ ] The page states the Qt version that introduced the command
+    [ ] The page has at least one complete, realistic example
+    [ ] The page describes the errors and messages that the user can get
+*/
+
+/*!
+\page qt-{command-name}.html
+\ingroup cmake-commands-{module}
+\title qt_{command_name}
+\keyword qt6_{command_name}
+\summary {One line: what the command does.}
+
+\cmakecommandsince {6.x}
+
+The command is defined in the \c {ModuleName} component of the \c Qt6 package,
+which you can load like this:
+
+\code
+find_package(Qt6 REQUIRED COMPONENTS {ModuleName})
+\endcode
+
+\versionlessCMakeCommandsNote qt6_{command_name}()
+
+\section1 Synopsis
+
+\code
+qt_{command_name}(target
+    {REQUIRED_ARG} value
+    [OPTIONAL_KEYWORD]
+    [OPTIONAL_ARG value]
+)
+\endcode
+
+\section1 Description
+
+{What the command does, what it creates or changes, and where it
+fits in the build. Use at most two or three paragraphs. Describe
+the details in a conceptual article and link to it.}
+
+\section1 Arguments
+
+\section2 target
+
+{What the target must be, for example an executable or a library
+that exists or that the command creates, and what the command does
+to it.}
+
+\section2 {REQUIRED_ARG}
+
+{The allowed values, the limits, and what the argument does. State
+the default: "If not given, defaults to {value}."}
+
+\section2 {OPTIONAL_KEYWORD}
+
+{What changes when the keyword is set, and how it works together
+with other arguments.}
+
+\section1 Examples
+
+{One or two realistic, complete calls, each with one sentence that
+says when you use it.}
+
+\code
+qt_{command_name}(myapp
+    {REQUIRED_ARG} {realistic-value}
+)
+\endcode
+
+\section1 Errors and Diagnostics
+
+{The errors and warnings that the command can produce when CMake
+configures the project. For each one, say what causes it and what
+the user does about it. Quote the message text, so that a search
+for the message finds this page.}
+
+\sa {Related CMake command}, {Related how-to},
+    {Related conceptual article}
+*/

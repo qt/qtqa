@@ -1,0 +1,141 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: Tutorial
+    Based on The Good Docs Project "Tutorial" template
+    (https://gitlab.com/tgdp/templates), adapted to QDoc and Qt.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    How to use
+    - A tutorial teaches the module. The reader builds something real
+      from start to end, and the tutorial explains why each step is
+      needed. If the reader needs only the steps for one task, write
+      a how-to instead.
+    - The reader finishes in 15 to 60 minutes. Split longer material
+      into a series of chapters; see the note at the end of this file.
+    - Give the reader one path that always succeeds. Leave out
+      everything that can go wrong. Error handling belongs in how-tos
+      and troubleshooting pages.
+    - Expect no practical knowledge beyond the prerequisites that the
+      page states.
+    - For a visual module, such as QML controls or widgets, add a
+      screenshot to each step that has a visible result. The reader
+      then compares their screen with it. Follow QUIP 21 for the
+      image format and the alt text.
+    - File name: <module>-tutorial-<name>.html.
+
+    Quality checklist
+    [ ] The page states the learning outcome: "After completing this
+        tutorial, you will be able to..."
+    [ ] The reader builds a realistic product
+    [ ] The page explains why as well as how
+    [ ] Each step builds on the previous one
+    [ ] Each step with a visible result has a screenshot of that result
+    [ ] Each code sample has all its import and include statements
+*/
+
+/*!
+\page {module}-tutorial-{name}.html
+\title {Tutorial Title}
+\brief {One sentence: what the reader builds and learns.}
+
+In this tutorial, you build {the end product} with
+{Qt Module Name}. {One or two sentences about what the finished
+product does.}
+
+\image {module}-tutorial-{name}-result.webp {The finished
+{product}, showing {its main visible parts}}
+
+After completing this tutorial, you will be able to:
+
+\list
+    \li {Learning objective 1. Start with a verb, such as create,
+        connect, configure, or deploy.}
+    \li {Learning objective 2}
+    \li {Learning objective 3}
+\endlist
+
+This tutorial takes about {NN} minutes.
+
+\section1 Before You Begin
+
+This tutorial is for {the readers}. You need to know
+{what the reader must know, for example: how to build and run a
+Qt application; see \l{Relevant getting-started page}}.
+
+You need:
+
+\list
+    \li Qt {version} or later, with the {Module} module installed
+    \li {The IDE or editor, the operating system, devices, or files}
+\endlist
+
+\section1 Background
+
+{Optional. One or two paragraphs that the reader needs before the
+first step, for example what the starter project contains or how
+the main parts work together. Link to the conceptual article for
+the details.}
+
+\section1 Step 1: {Creating the Project}
+
+{Say what this step does and why it comes first. A tutorial makes
+sure that readers understand each step.}
+
+\code
+{Complete, working code for this step, with all includes and
+imports}
+\endcode
+
+{The result that the reader can check before the next step: what
+compiles, or what appears on the screen.}
+
+\section1 Step 2: {Adding the Main Part}
+
+{Say why, then give the action, the code, and the result. Each step
+builds on the previous one.}
+
+\code
+{Code for this step}
+\endcode
+
+{If the step has a visible result, show it. The reader compares
+their screen with the image. Delete the image if the step has no
+visible result.}
+
+\image {module}-tutorial-{name}-step2.webp {The {control or
+widget} from this step, showing {its main visible parts}}
+
+\section1 Step 3: {Finishing the Product}
+
+{Continue in the same way until the product is finished. Use as
+many steps as you need. Each step covers one idea.}
+
+\section1 Summary
+
+You built {the end product}. You learned how to {the skills that
+the reader practiced, in other words than the learning
+objectives}.
+
+\section1 Next Steps
+
+\list
+    \li \l{The next tutorial in the series}
+    \li \l{Related how-to guides for other tasks}
+    \li \l{The conceptual article about the mechanism you used}
+\endlist
+*/
+
+/*
+    A series of chapters
+    If the tutorial takes more than about 60 minutes, split it into
+    chapters, each on its own \page. Each chapter ends with a
+    working result that the reader can see.
+
+    The index page of the series states the learning outcome of the
+    whole series. It lists the chapters in order, as a \list of \l
+    links.
+*/

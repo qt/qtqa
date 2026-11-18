@@ -1,0 +1,133 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: How-to guide
+    Based on The Good Docs Project "How-to" template
+    (https://gitlab.com/tgdp/templates), adapted to QDoc and Qt.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    How to use
+    - Describe one task on each page. If the reader needs only one
+      part of the page, split the page.
+    - Write 400 to 600 words, not counting code, and at most 8 to 10
+      steps. Split a bigger task into several how-tos.
+    - Do not explain concepts. Link to a conceptual article.
+    - Describe one way to do the task: the recommended way. Mention
+      other ways only as a link, if at all.
+    - Make sure that every code sample compiles with the current
+      release.
+    - File name: <module>-how-to-<task>.html, like the
+      creator-how-to-*.html pages of the Qt Creator documentation.
+    - Add the page to the how-to group of the module, so that it
+      appears on the group page. Each module has one group page; see
+      the block at the end of this file.
+
+    Quality checklist
+    [ ] The title names a task ("How to..."), not an API
+    [ ] One sentence says what the reader achieves
+    [ ] The prerequisites come before the first step
+    [ ] The steps are numbered, and each step has one action and working
+        code
+    [ ] Each step starts with an imperative verb, not an -ing form
+    [ ] Each step and each instruction states the goal first, then the
+        API and the setting: "To {goal}, set …, so that …" (Phase 1 R65)
+    [ ] Members are named and linked (`\l Type::member`), not called
+        "its" or "it" (G7)
+    [ ] A "Common Errors" section gives the symptom, the cause, and the
+        fix
+    [ ] The page explains no concepts beyond what the steps need
+*/
+
+/*!
+\page {module}-how-to-{task}.html
+\title How to {Do the Task}
+\brief {One sentence: what the reader achieves.}
+\ingroup {module}-how-tos
+
+This guide shows how to {task}. {Optional: one or two sentences
+about when you need to do this.}
+
+\section1 Before You Begin
+
+Make sure you have:
+
+\list
+    \li {What the reader must know or have, for example: a Qt Quick
+        application that builds; see
+        \l{Relevant getting-started page}}
+    \li {The module, with the CMake line that links it, if one line
+        is enough}
+    \li {Files, devices, or accounts that the task needs}
+\endlist
+
+\section1 {Doing the Task}
+
+\list 1
+    \li {Start with the goal of the step, then give the action as an
+        imperative verb. Name the API. For each setting, say what it
+        does: "To {sub-goal}, set \l Type::member to {value}, so
+        that {effect}."}
+
+        {Optional: one sentence that says which file to open or
+        where the code goes.}
+
+        \code
+        {Working code for this step}
+        \endcode
+
+    \li {The second action.}
+
+        \code
+        {Working code for this step}
+        \endcode
+
+        {Optional: the result that the reader can see, so that they
+        know the step worked.}
+
+    \li {The third action. Continue until the reader has a result
+        that they can see and check.}
+\endlist
+
+{One sentence: what the reader has now, and how to check it.}
+
+\section1 Common Errors
+
+\table
+\header
+    \li Symptom
+    \li Cause
+    \li Fix
+\row
+    \li {The error message or the wrong behavior}
+    \li {Why it happens}
+    \li {What to change}
+\row
+    \li {The error message or the wrong behavior}
+    \li {Why it happens}
+    \li {What to change}
+\endtable
+
+\sa {Related how-to}, {Related conceptual article},
+    {Central class reference}
+*/
+
+/*
+    The how-to group page, once for each module
+    Create this page once in the documentation sources of the module.
+    Every page with \ingroup {module}-how-tos then appears on it
+    automatically. Do not add \annotatedlist for the group's own name:
+    QDoc then shows the list twice. Link this page from the module
+    overview.
+*/
+
+/*!
+\group {module}-how-tos
+\title {Qt Module Name} How-Tos
+\brief Guides for common {Qt Module Name} tasks.
+
+These guides show how to complete specific tasks with
+{Qt Module Name}.
+*/

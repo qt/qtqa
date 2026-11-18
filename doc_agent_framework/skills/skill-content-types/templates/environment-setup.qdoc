@@ -1,0 +1,195 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: Development environment setup (platform requirements)
+    Based on The Good Docs Project "Installation guide" template
+    (https://gitlab.com/tgdp/templates) and on the Boot to Qt
+    "Requirements for {OS}" pages.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    Purpose
+    The page covers everything between "Qt is installed" and "I can
+    build, run, and debug for {platform}": the tools and their
+    versions, the SDK and toolchain, environment variables, the
+    device or emulator, and problems of each host operating system.
+
+    This is the page where the instructions differ for each operating
+    system. A getting-started guide must not do that, so it links to
+    this page instead of repeating it.
+
+    How to use
+    - Describe the installation through a tool first, such as the Qt
+      Online Installer or the setup wizard of Qt Creator. Most readers
+      use it. Describe the manual installation after it.
+    - Say what each component is for, for example "NDK: for building
+      C++ code". Readers can then skip what they already have.
+    - Give the exact versions that were tested, and tie them to the
+      Qt release: "Qt {version} uses NDK {ndk-version}". Put all
+      version numbers into one table. A new release then changes one
+      table and not many paragraphs.
+    - Show each environment variable with a real example value for
+      each host operating system. Give the install commands for each
+      operating system under "For example on {OS}:". Do not write one
+      instruction for all operating systems.
+    - End with a test: a command or an example to run, and the result
+      that shows that the setup works.
+    - File name: {platform}-requirements.html, one page for each
+      target platform, like the Boot to Qt pages. Make one page for
+      each host operating system
+      ({platform}-requirements-{hostos}.html) only when one page is
+      too long to read quickly.
+
+    Quality checklist
+    [ ] Each component says what it is for
+    [ ] The page gives the exact tested versions for a Qt release
+    [ ] The installation through a tool comes before the manual
+        installation
+    [ ] The page says how to use an SDK or a toolchain that is already
+        installed
+    [ ] Environment variables have example values for each operating
+        system
+    [ ] The problems of each host operating system have their own
+        subsections
+    [ ] The page ends with "Testing the Setup" and the expected result
+    [ ] The getting-started guide links to the page as a prerequisite,
+        and the page has no steps for building an application
+*/
+
+/*!
+\page {platform}-requirements.html
+\title {Platform} Development Requirements
+\brief Set up your development environment to build and run Qt
+applications for {platform}.
+
+This page describes how to set up a development environment for
+{platform}. After that, you can build, deploy, and debug Qt
+applications for {platform} from your development host.
+
+To download and install Qt first, see \l{Get and Install Qt}.
+
+\section1 Prerequisites
+
+To develop with Qt for {platform}, you need:
+
+\list
+    \li {Component 1}: {what it is for, in a few words}
+    \li {Component 2}: {what it is for}
+    \li {Component 3}: {what it is for}
+\endlist
+
+\section1 Recommended Setup
+
+The easiest way to install these components is {the tool, for
+example the {platform} setup wizard of Qt Creator, which starts the
+first time after you install Qt for {platform}}. {One or two
+sentences about what the tool installs and configures.}
+
+\section1 Using an Existing Setup
+
+If you already have {the SDK or toolchain}, you do not need to
+install it again. {Where to set the path to the existing
+installation, for example: in Qt Creator, go to
+{Preferences > Devices > Platform} and set the paths.} The usual
+installation paths are:
+
+\list
+    \li Linux: \c {~/{common/path}/}
+    \li macOS: \c {~/{common/path}/}
+    \li Windows: \c {C:\Users\<USER>\{common\path}\}
+\endlist
+
+\section1 Manually Installing the Prerequisites
+
+\section2 {Component 1}
+
+Qt {version} requires {Component 1} {supported versions}. You can
+get it from one of these distributions:
+
+\list
+    \li \l{https://example.com}{Distribution 1}
+    \li \l{https://example.com}{Distribution 2}
+\endlist
+
+{How to install it. If it needs an environment variable, show the
+variable with a real value.} For example on Linux:
+
+\code
+sudo apt-get install {package}
+export {VARIABLE}={/example/path}
+\endcode
+
+Or on macOS:
+
+\code
+brew install {package}
+export {VARIABLE}="{example value}"
+\endcode
+
+\section2 {Component 2}
+
+Qt {version} uses {Component 2} {exact tested version}. To install
+it, run:
+
+\code
+{exact install command with the version}
+\endcode
+
+\section1 Configuring the Host Operating System
+
+\section2 Windows
+
+{A problem on this host and how to solve it, for example drivers,
+the path length limit, or extra packages.}
+
+\section2 Linux
+
+{A problem on this host and how to solve it, for example extra
+system packages.}
+
+\code
+sudo apt-get install {packages}
+\endcode
+
+\note {A performance or hardware limit that the reader must know,
+for example what the emulator needs for hardware acceleration.}
+
+\section1 Version Compatibility
+
+\table
+\header
+    \li Component
+    \li Tested version for Qt {version}
+    \li Notes
+\row
+    \li {Component 1}
+    \li {version}
+    \li {limit or note}
+\row
+    \li {Component 2}
+    \li {exact version}
+    \li {limit or note}
+\endtable
+
+\section1 Testing the Setup
+
+To test your setup, {run an example that comes with Qt, or build a
+sample and deploy it to the device or emulator}:
+
+\code
+{the command, or the exact actions in the tool}
+\endcode
+
+{The result that shows that the setup works, for example: the
+example starts on the connected device.}
+
+\section1 Next Steps
+
+\list
+    \li \l{Get Started with {Qt Module Name}}: build your first
+        application
+    \li \l{Relevant tutorial or examples page}
+\endlist
+*/

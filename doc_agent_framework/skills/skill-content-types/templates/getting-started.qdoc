@@ -1,0 +1,115 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: Getting started guide
+    Based on The Good Docs Project "Quickstart" template
+    (https://gitlab.com/tgdp/templates), adapted to QDoc and Qt.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    No forks
+    The guide gives the reader a first working result in less than
+    30 minutes. It uses one setup, the most common one, from start
+    to end. It never says "if you use CMake, do X; otherwise, do Y".
+    It offers no alternatives and covers no edge cases. A guide that
+    branches is the most common reason why a getting-started page
+    fails.
+
+    How to use
+    - Choose one platform, one IDE or editor, and one build system.
+      Choose the combination that most readers of the module use.
+    - Do not explain why. That is the job of a tutorial.
+    - Do not describe a task in an existing project. That is the job
+      of a how-to.
+    - Do not describe how to set up a platform. If the platform needs
+      an SDK, a toolchain, or a device, link to its "{Platform}
+      Development Requirements" page (environment-setup.qdoc) from
+      "What You Need".
+    - Make every step work when the reader copies and pastes it.
+      Test the whole guide on a clean machine before you publish.
+    - For a visual module, such as QML controls or widgets, add a
+      screenshot to each step that has a visible result. The reader
+      then compares their screen with it. Follow QUIP 21 for the
+      image format and the alt text.
+    - File name: <module>-getting-started.html.
+    - Place the page first among the learning topics of the module.
+
+    Quality checklist
+    [ ] One sentence says what the reader builds
+    [ ] The page says how long it takes, at most 30 minutes
+    [ ] The prerequisites are few: Qt, one named IDE or editor, and at
+        most one more item
+    [ ] The steps are numbered and never branch
+    [ ] Each step with a visible result has a screenshot of that result
+    [ ] The page ends with a working result that the reader can see and
+        run
+    [ ] The page links to a tutorial for more depth
+*/
+
+/*!
+\page {module}-getting-started.html
+\title Get Started with {Qt Module Name}
+\brief {One sentence that names the working result. Start with a
+verb, such as build, play, show, or connect.}
+
+By the end of this page you will have {the working result, for
+example: a window that plays a video file}. It takes about {NN, at
+most 30} minutes.
+
+\section1 What You Need
+
+\list
+    \li Qt {version} or later, installed with the {Module}
+        component. If you have not installed Qt yet, see
+        \l{Get and Install Qt} first.
+    \li {The IDE or editor, for example Qt Creator}.
+    \li {At most one more item, for example a short video file.}
+\endlist
+
+\section1 Step 1: {Creating the Project}
+
+{The action. Give no reason and no alternatives.}
+
+\code
+{The exact code, or the exact actions in the chosen tool}
+\endcode
+
+\section1 Step 2: {Adding the Code}
+
+{The action. Each step has one action and one result that the
+reader can see.}
+
+\code
+{Complete code that the reader can paste, with all includes and
+imports}
+\endcode
+
+{If the step has a visible result, show it. The reader compares
+their screen with the image. Delete the image if the step has no
+visible result.}
+
+\image {module}-getting-started-step2.webp {The {control or
+widget} from this step, showing {its main visible parts}}
+
+\section1 Step 3: {Building and Running}
+
+{The action in the chosen tool.}
+
+You should now see {the working result}.
+
+\image {module}-getting-started-result.webp {The running
+result, showing {its main visible parts}}
+
+\section1 What's Next
+
+Now that {the result} runs, you can:
+
+\list
+    \li Follow \l{{Tutorial Title}} to understand what you did and
+        to build something real
+    \li Browse \l{{Qt Module Name} How-Tos} for specific tasks
+    \li Read the \l{{Qt Module Name}} module overview
+\endlist
+*/

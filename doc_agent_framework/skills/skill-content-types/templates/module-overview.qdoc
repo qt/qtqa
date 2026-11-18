@@ -1,0 +1,196 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: Module overview (module landing page)
+    Based on The Good Docs Project "SDK overview" template
+    (https://gitlab.com/tgdp/templates), adapted to QDoc and Qt.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    How to use
+    - Copy the qdoc comment block below into
+      src/<module>/doc/src/<module>-index.qdoc, or into the file that
+      your module uses for its landing page. Replace every
+      {placeholder}, then delete plain comments like this one.
+    - Keep the links on this page and on the TOC page of the module
+      the same.
+    - "Using the Module" takes its text from module-use.qdocinc, so
+      that the build instructions are kept in one place. For a
+      C++-only module, delete the QML include line. If the module
+      does not support qmake, delete the qmake section.
+
+    Structure, in this order
+    1. The evaluator opening: 200 to 300 words of text before the
+       first heading. It answers these questions:
+       - Which problem does the module solve? Name the problem, not
+         the technology.
+       - Who is the module for, and when do they use it?
+       - What does a typical application with the module look like:
+         which parts does it have, and how do they work together?
+       - What are the trade-offs, the limitations, and the platform
+         limits?
+       - When does the reader use this module and not a similar Qt
+         module?
+       If the module has visual components, such as Qt Quick,
+       Qt Charts, or Qt Quick 3D, show a screenshot of a realistic
+       screen after the opening, so that it is on the first screen.
+       If the module draws nothing, delete the \image line.
+    2. A short code example: what code with the module looks like.
+    3. Links for each kind of reader.
+    4. Platform Support and Dependencies.
+    5. Limitations, only if the module has any. List the three to
+       five limitations that matter most when readers decide
+       whether to use the module. Give each one in one sentence, as a
+       fact that the reader can check. If the full list does not fit,
+       link to {module}-known-limitations.html (known-limitations.qdoc).
+       If the module has no limitations, delete the section.
+    6. Status, versions, and licensing.
+
+    Quality checklist
+    [ ] The opening names a problem, not a list of APIs
+    [ ] A new user sees where to start on the first screen
+    [ ] An experienced developer reaches the reference in one click
+    [ ] The page states the platform limits and the trade-offs,
+        including what is missing
+    [ ] If the module has limitations, a "Limitations" section lists the
+        most important ones as facts that the reader can check, and
+        links to the Known limitations page if there is one
+    [ ] The Technology Preview or deprecation status is easy to see
+    [ ] For a module with visual components, a screenshot of a realistic
+        screen follows the opening
+    [ ] Each named item (a class, a QML type, or a component set) is
+        described in one place only. Other lists on the page link to
+        it by name and do not describe it again
+        (Phase 1 R37c). Check this most carefully when
+        the module is made of named parts: the opening, a build
+        table, and the "Explore" links can each describe the same
+        parts.
+*/
+
+/*!
+\page {module}-index.html
+\title {Qt Module Name}
+\brief {One sentence: the problem that this module solves.}
+
+[The evaluator opening: 200 to 300 words of text, without a
+heading.]
+
+{Qt Module Name} {solves this problem} for {this kind of
+application}. Use it when {a concrete situation}. It provides
+{C++ classes, QML types, or both} for {the two or three main
+features}.
+
+A typical {Qt Module Name} application {two or three sentences
+about the parts of the application: which class owns what, which
+part talks to which, and where the developer's code goes}.
+
+{The trade-offs: performance limits, missing platforms, differences
+between backends, and license limits.} If you need {a similar
+feature}, use \l{Adjacent Module} instead. Use {Qt Module Name}
+when {the difference between the two}.
+
+\image {module}-overview.webp {A {kind of application} built with
+{Qt Module Name}, showing {its main components and data}}
+
+\section1 Using the Module
+
+\include {module-use.qdocinc} {using the qml api} {{QtModuleName}}
+
+\include {module-use.qdocinc} {using the c++ api}
+
+\section2 Building with CMake
+
+\include {module-use.qdocinc} {building with cmake} {{ModuleName}}
+
+\section2 Building with qmake
+
+\include {module-use.qdocinc} {building_with_qmake} {{modulename}}
+
+\section1 A Minimal Example
+
+{One or two sentences: what the code does and what the reader sees
+when it runs.}
+
+\code
+{The simplest useful thing that you can do with the module. Show
+what the API looks like. The code does not need to be a complete
+program.}
+\endcode
+
+\section1 Explore {Qt Module Name}
+
+\section2 Getting Started
+\list
+    \li \l{Get Started with {Qt Module Name}}: a first working
+        result in less than 30 minutes
+    \li \l{{Tutorial Title}}: learn the module by building
+        {a realistic application}
+\endlist
+
+\section2 How-To Guides
+\list
+    \li \l{How to {Common Task 1}}
+    \li \l{How to {Common Task 2}}
+\endlist
+
+\section2 Concepts and Best Practices
+\list
+    \li \l{{Concept Article Title}}: how {mechanism} works
+    \li \l{Best Practices for {Topic}}
+\endlist
+
+\section2 Reference and Examples
+\list
+    \li \l{{Qt Module Name} QML Types}
+    \li \l{{Qt Module Name} C++ Classes}
+    \li \l{{Qt Module Name} Examples}
+\endlist
+
+\section1 Platform Support and Dependencies
+
+{Qt Module Name} is supported on {platforms}. {Summarize the limits
+on each platform, and link to the platform notes for the details.}
+
+\table
+\header
+    \li Platform
+    \li Support level
+    \li Notes
+\row
+    \li {Platform}
+    \li {Full, Limited, or Technology Preview}
+    \li {A limit or a backend note, if there is one}
+\endtable
+
+The module depends on {the Qt modules and any other libraries that
+it needs, such as system libraries}.
+
+\section1 Limitations
+
+{Delete this section if the module has no limitations.}
+
+\list
+    \li {The most important limitation, as a fact that the reader can
+        check: what is not supported, or a number and the conditions
+        under which it is true. If there is an alternative, name it
+        in the same sentence.}
+    \li {The next limitation.}
+\endlist
+
+For the full list, with workarounds, see
+\l{{Qt Module Name} Known Limitations}.
+
+\section1 Module Status and Licensing
+
+{Qt Module Name} was introduced in Qt {version}. {If the module, or
+a part of it, is in Technology Preview or deprecated, say so here
+clearly.}
+
+The {Qt Module Name} module is available under commercial
+licenses from The Qt Company, and under the
+{GNU Lesser General Public License, version 3, or the
+GNU General Public License, version 2}. See \l{Qt Licensing}
+for further details.
+*/

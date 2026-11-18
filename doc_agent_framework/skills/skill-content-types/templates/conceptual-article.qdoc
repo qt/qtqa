@@ -1,0 +1,110 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: Conceptual article
+    Based on The Good Docs Project "Concept" template
+    (https://gitlab.com/tgdp/templates), adapted to QDoc and Qt.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    How to use
+    - Explain one concept in each article. If you start to explain a
+      second concept, write a second article and link the two.
+    - Explain how the concept works and why it works that way. Do not
+      give steps for a task: that is a how-to. Do not describe the
+      whole API: that is the reference documentation.
+    - Put the most important information first: the definition, then
+      the place of the concept in Qt, then the details. A reader who
+      stops after two paragraphs still understands the concept
+      correctly.
+    - Code in the article shows the idea. It does not need to be a
+      complete project that builds. Put each snippet next to the text
+      that it belongs to, not in a section of its own.
+    - Use one diagram near the top of the page instead of several
+      diagrams in different places.
+    - Do not call the article "<Topic> Overview". Only qtdoc articles
+      that give a coarse overview of Qt technologies in general use
+      "Overview". Use the name of the concept, for example
+      "The Qt Object Model" or "Signals and Slots".
+
+    Quality checklist
+    [ ] The article opens with a definition that a new user can quote
+    [ ] The article says what it covers and what it does not cover
+    [ ] The article explains how the mechanism works and why it was
+        designed that way
+    [ ] The article shows how the concept relates to similar concepts
+    [ ] The article has no numbered task steps
+*/
+
+/*!
+\page {module}-{topic}.html
+\title {Name of the Concept}
+\brief {One-sentence definition of the concept.}
+\ingroup explanations-{area}
+
+{Concept} is {a definition of one or two sentences that a glossary
+could use}. {One sentence about what the concept does for Qt as a
+whole.}
+
+This article explains {what the article covers}. It does not cover
+{what it leaves out, with a link to the page that covers it}. {If
+the term means something else in other places, say so here.}
+
+\image {module}-{topic}-diagram.webp
+       {How {concept} connects {the parts}, from {start} to {end}}
+
+\section1 How {Concept} Works
+
+{How the mechanism works. Start with the parts and how they relate
+to each other. Then describe the lifecycle or the data flow. Say
+what happens, when, which part does it, and why. Use a comparison
+with something familiar only if it makes the mechanism clearer and
+readers from any country understand it.}
+
+{If a point is easier to see in code than in text, show the code
+here, next to its explanation. The snippet shows the idea. It is
+not an exercise and has no numbered steps.}
+
+\code
+{Snippet that shows the idea}
+\endcode
+
+{Say what the snippet shows about the concept. Explain the ideas,
+not each line.}
+
+{Split a long explanation into \section2 subsections, one idea in
+each.}
+
+\section1 Design Rationale and Trade-Offs
+
+{Optional. Why Qt works this way, which other designs were
+possible, and what the advantages and disadvantages of this design
+are. Experienced developers and evaluators read this section.}
+
+\section1 {Concept} and Adjacent Concepts
+
+{Optional. Compare the concept with another one when readers often
+mix them up or have to choose between them.}
+
+\table
+\header
+    \li Mechanism
+    \li Use it when
+\row
+    \li {This concept}
+    \li {Criterion}
+\row
+    \li \l{Adjacent concept}
+    \li {Criterion}
+\endtable
+
+\section1 Further Reading
+
+\list
+    \li \l{Related how-to guide}: use the concept in a task
+    \li \l{Related class or QML type reference}
+    \li \l{Related conceptual article}
+\endlist
+*/

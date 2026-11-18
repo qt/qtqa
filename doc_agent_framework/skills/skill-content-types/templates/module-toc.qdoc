@@ -1,0 +1,89 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: Module table of contents (TOC) page
+
+    The TOC page ({module}-toc.html) defines the topic tree of a Qt
+    module. The order of the slots follows what the reader does:
+    evaluate, set up, learn, do, understand, improve, port, fix,
+    study code, and look up. The reasons for the order, the rules,
+    and the tree of a minimal module are in
+    skill-content-types/references/module-toc-standard.md. How the
+    page creates the tree (navigation.toctitles, qhp subprojects) is
+    in skill-toc-tree.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    How to use
+    - List only pages that are written by hand. The Examples, C++
+      Classes, and QML Types branches come from the qdocconf
+      subprojects.
+    - Use the fixed slot names. Only three kinds of entry have pages
+      nested under them: How-Tos, {Module} Tooling, and a tutorial
+      with several chapters. List every other page at the top level,
+      in the position of its slot. Do not add an entry that has no
+      pages.
+    - Keep the links on this page and on the module landing page the
+      same.
+
+    Slots and their templates
+      {Module} Overview          module-overview.qdoc
+      Getting Started            getting-started.qdoc
+      Tutorials                  tutorial.qdoc
+      How-Tos                    how-to.qdoc
+      Concepts                   conceptual-article.qdoc
+      Tooling                    cli-tool-reference.qdoc, nested
+                                 under a "{Module} Tooling" page
+      CMake Commands             cmake-command-reference.qdoc
+      Best Practices             best-practices.qdoc
+      Known Limitations          known-limitations.qdoc, first in
+                                 the Platform Notes slot
+      Platform Notes             no template
+      Releases and Migration     migration-guide.qdoc; "Changes to
+                                 {Module}" pages have no template
+      Troubleshooting            no template
+      Examples, C++ Classes,     generated from the qdocconf
+      QML Types                  subprojects
+*/
+
+/*!
+\page {module}-toc.html
+\title {Qt Module Name} Module Topics
+
+The following list has links to all the individual topics
+(HTML files) in the {Qt Module Name} module.
+
+\list
+    \li \l{{Qt Module Name}}{{Qt Module Name} Overview}
+    \li \l{Get Started with {Qt Module Name}}
+    \li \l{{Tutorial Title}}
+        \list
+            \li \l{{Chapter 2 Title}}
+            \li \l{{Chapter 3 Title}}
+        \endlist
+    \li \l{{Qt Module Name} How-Tos}{How-Tos}
+        \list
+            \li \l{How to {Common Task 1}}
+            \li \l{How to {Common Task 2}}
+            \li \l{How to {Common Task 3}}
+        \endlist
+    \li \l{{Concept Article 1}}
+    \li \l{{Concept Article 2}}
+    \li \l{{Qt Module Name} Tooling}
+        \list
+            \li \l{{toolname 1}}
+            \li \l{{toolname 2}}
+        \endlist
+    \li \l{CMake Commands in Qt6 {ModuleName}}
+    \li \l{Best Practices for {Topic}}
+    \li \l{{Qt Module Name} Known Limitations}
+    \li \l{{Qt Module Name} on {Platform 1}}
+    \li \l{{Qt Module Name} on {Platform 2}}
+    \li \l{Changes to {Qt Module Name}}
+    \li \l{{New Module} Migration from {Old Module}}
+    \li \l{Troubleshooting {Qt Module Name}}
+    \li \l{Known Issues}
+\endlist
+*/

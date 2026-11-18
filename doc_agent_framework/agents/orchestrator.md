@@ -165,6 +165,7 @@ brief verification block before the agent's suggestions:
 - [x/!] Output filename: {algorithm result} matches agent's field
 - [x/!] Source text: line numbers match actual file
 - [x/!] Proposed fix compliance: {any rule violations found}
+- [x/!] Content type: {content type}, detected {C-rule} (or: unclassified, or no hand-written page)
 ```
 
 Generic checks (each agent's definition specifies its own full list):
@@ -180,6 +181,15 @@ Generic checks (each agent's definition specifies its own full list):
    lines match.
 5. **Fix compliance.** Scan proposed text for rule violations the agent
    may have missed.
+6. **Content type.** If the agent scaffolded, or reviewed a patch that
+   adds or rewrites more than half of, a hand-written `\page` or
+   `\group`, GATE-load
+   [`skill-content-types`](../skills/skill-content-types/SKILL.md).
+   Confirm the agent named the content type and its C-rule, used only
+   that type's template or definition of done, and listed strategy
+   findings as advisory `Strategy: {type}` lines, not as records. This
+   check verifies the agent's conformance to the skill, not the page:
+   an unmet definition-of-done item never blocks output.
 
 If any check fails, do not output the agent's version. Fix the issue
 and present corrected suggestions directly.

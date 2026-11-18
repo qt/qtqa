@@ -1,0 +1,92 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: Example documentation
+    The Good Docs Project has no matching template. The structure
+    follows the 11 required elements of Qt's "Writing Example
+    Documentation" guidelines.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    How to use
+    - An example is a complete program that runs. It shows one Qt
+      feature or pattern in a realistic application. It is not a
+      tutorial, because it does not teach step by step. It is not a
+      how-to, because it does not cover one task.
+    - The code is the most important part. The text tells the reader
+      whether the example is useful to them and where in the code to
+      look.
+    - In "What to Look For", point to the places in the code that show
+      the idea, typically two or three. A complex example can have a
+      few more. Do not describe every file.
+    - Do not write the running instructions yourself. Include
+      examples-run.qdocinc from qtbase/doc/global/includes. It
+      creates the "Running the Example" section for every IDE that Qt
+      supports, and it stays correct when that list changes.
+    - Put this block where the module keeps its example documentation.
+      Modules keep it in different places. The argument of \example is
+      the path relative to the examples directory of the module. QDoc
+      makes the file name of the page from it.
+
+    Demos: a demo is a small, complete application, not an example
+    of one feature. Use this template, keep the "Architecture"
+    section, and choose a navigation category that keeps demos apart
+    from examples.
+*/
+
+/*!
+\example {module}/{examplename}
+\title {Short name, without the word "Example"}
+\examplecategory {Category, for example: Multimedia}
+\ingroup {module}-examples
+\brief {One sentence: what the example shows.}
+\meta {tag} {{module},{feature}}
+
+{Opening paragraph: what the example shows, which Qt classes or QML
+types do the main work, and why the example is worth reading. A
+developer can then decide quickly whether the example is useful to
+them.}
+
+\image {examplename}-example.webp {{The main feature or object}
+with {its controls}}
+
+\include examples-run.qdocinc
+
+\section1 Architecture
+
+{Demos only. Delete this section for an example. In two or three
+paragraphs, describe the main parts, which part owns which, and how
+the data moves between them. The reader can then find their way in
+the code.}
+
+\section1 What to Look For
+
+{Typically two or three subsections. A complex example can have a few
+more. Each one points to one place in the code that shows the idea.}
+
+\section2 {Where the Feature Is Set Up}
+
+{One or two sentences that say where the code is, then the code.}
+
+\snippet {examplename}/{file}.cpp {snippet-marker}
+
+{One or two sentences: what to notice in the code.}
+
+\section2 {Where the Important Decision Is Made}
+
+\snippet {examplename}/{file}.qml {snippet-marker}
+
+{What to notice, and why the code does it this way.}
+
+\section1 Platform Notes
+
+{The platforms that the example runs on, and any limitations,
+permissions, or differences between backends. Delete the section
+only if there are none. Check mobile and embedded platforms before
+you decide that there are none.}
+
+\sa {Related how-to guide}, {Related conceptual article},
+    {Central class reference}
+*/

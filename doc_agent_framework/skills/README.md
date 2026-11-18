@@ -52,6 +52,15 @@ Content type first, then tools, then judgment.
 | [`skill-ai-tells`](skill-ai-tells/SKILL.md) | AI-tell catalogue T1-T19 in tiers; Tier 1 runs as a tool, this file judges Tier 2 and confirms Tier 1 hits |
 | [`skill-alttext`](skill-alttext/SKILL.md) | Alt text rules (QUIP 21), loaded only when an `\image` is in scope |
 
+## Content strategy
+
+Advisory: the framework monitors the content strategy but does not
+depend on it. Detect the C-rule first.
+
+| Skill | Purpose |
+|-------|---------|
+| [`skill-content-types`](skill-content-types/SKILL.md) | Content types 1-13 of the Content Strategy: QDoc template, definition of done, file name, group, and TOC slot, each mapped to its C-rule |
+
 ## Pipeline mapping
 
 | Pipeline | Load pattern | Skills |
@@ -60,8 +69,9 @@ Content type first, then tools, then judgment.
 | A | Upfront | skill-doc-diff, skill-language-style, skill-ai-tells |
 | A | Conditional | skill-alttext, skill-line-wrap, skill-linking-check, skill-module-export, skill-qdoc-output, skill-cross-product-check |
 | A | Tool-based | skill-vale-qdoc-lint |
-| A | GATE | skill-qdoc (deep syntax reference) |
+| A | GATE | skill-qdoc (deep syntax reference); skill-content-types (diff adds a hand-written `\page` or `\group`; `references/module-toc-standard.md` for a module audit; orchestrator check 6 until the stage agents land) |
 | B | Upfront | *(TBD)* |
+| B | GATE | skill-content-types (scaffold a hand-written page; orchestrator check 6 until doc-shaper lands) |
 | C | Conditional | *(TBD)* |
 | D | Tool-based | *(TBD)* |
 

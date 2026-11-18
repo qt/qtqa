@@ -1,0 +1,87 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: Command-line (CLI) tool reference
+    Based on The Good Docs Project "Reference" template
+    (https://gitlab.com/tgdp/templates), adapted to QDoc and to Qt's
+    tool pages, such as qmltc.html. For CMake commands, use
+    cmake-command-reference.qdoc.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    How to use
+    - A reference page describes the tool. It does not teach how to
+      use it. Put advice about using the tool in a how-to and link
+      to it.
+    - Document every option: its allowed values, its default, and
+      what it does.
+    - The build usually runs the tool through a qt_ CMake command.
+      Link to that command instead of repeating its documentation.
+    - File name: {module}-tooling-{toolname}.html, for example
+      qtqml-tooling-qmllint.html. The page belongs to the group of
+      tool pages of the module.
+
+    Quality checklist
+    [ ] A usage line shows how to call the tool
+    [ ] Each option has its values, its default, and what it does
+    [ ] The page states the Qt version that introduced the tool
+    [ ] The page has at least one realistic command with its result
+    [ ] The page describes the errors, exit codes, and messages
+    [ ] The build section links to the CMake command and does not repeat
+        it
+*/
+
+/*!
+\page {module}-tooling-{toolname}.html
+\title {toolname}
+\brief {One line: what the tool does.}
+\ingroup {module}-tooling
+
+\c {toolname} {what the tool reads and what it produces, in one or
+two sentences}. It is part of the {Qt Module Name} module and was
+introduced in Qt {version}.
+
+\section1 Usage
+
+\code
+{toolname} [options] {input}
+\endcode
+
+\section1 Options
+
+\table
+\header
+    \li Option
+    \li Description
+\row
+    \li \c {--option <value>}
+    \li {What it does, the allowed values, and the default.}
+\row
+    \li \c {--flag}
+    \li {What it does when it is set.}
+\endtable
+
+\section1 Example
+
+{One realistic command and its result.}
+
+\code
+{toolname} --option value input.ext
+\endcode
+
+\section1 Errors and Diagnostics
+
+{The messages that the tool prints and the exit codes that it
+returns. For each one, say what causes it and what the user does
+about it. Quote the message text, so that a search for the message
+finds this page.}
+
+\section1 Integrating with the Build
+
+{How the build usually runs the tool through CMake. Link to the qt_
+CMake command instead of repeating its documentation.}
+
+\sa {qt_related_command}, {Related conceptual article}
+*/

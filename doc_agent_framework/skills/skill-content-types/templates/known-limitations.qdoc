@@ -1,0 +1,115 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: Known limitations
+    The Good Docs Project has no matching template. The order of the
+    content follows the migration guide, which lists missing
+    features first. The rule for numbers follows the best practices
+    guide.
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    How to use
+    - Create this page only if the module has limitations that do
+      not fit into the "Limitations" section of the module overview:
+      more than about five, or limitations that need more than one
+      sentence each. A module without limitations has no page and no
+      "Limitations" section. Never publish an empty page.
+    - A limitation is something that the module does not do, or does
+      only up to a point, in the current release. The reason can be
+      the design, a platform, or a feature that is not implemented
+      yet. A bug that will be fixed is a known issue: put it on the
+      troubleshooting page. A limit of one platform belongs on the
+      platform notes page for that platform: link to it from here.
+    - Put the limitations in order of how much they affect the
+      decision to use the module. The most important one comes first.
+    - State each limit as a fact that the reader can check: a number
+      and the conditions under which it is true ("about 50,000 rows
+      on a 2023 laptop"), or an exact list of what is not supported.
+      "May be slow with large data" does not help the reader.
+    - Give each limitation in a section a workaround or an
+      alternative, or say that there is none. If a fix is planned and
+      public, say so and name the release. Otherwise, say nothing
+      about plans.
+    - A simple limitation, one that one or two short sentences state
+      completely, goes into the "Other Limitations" list and gets no
+      section. If there is an alternative, name it in the same
+      sentence. If all limitations are simple, delete the sections
+      and the heading, and keep only the list.
+    - Do not write about history ("used to"), do not apologize, and
+      do not compare with products that are not Qt. When a limitation
+      is removed, delete it from the page and mention the change on
+      the "Changes to {Module}" page.
+    - File name: <module>-known-limitations.html.
+    - On the TOC page of the module, put this page first in the
+      "Platform Notes and Known Limitations" slot, before the
+      platform notes pages. Link to it from the "Limitations" section
+      of the module overview.
+
+    Quality checklist
+    [ ] The page states the release that the list applies to
+    [ ] Each limitation is a fact that the reader can check: a number
+        with its conditions, or an exact list
+    [ ] Each limitation in a section has a workaround or an alternative,
+        or says that there is none
+    [ ] The sections are in order of their effect on the decision to use
+        the module
+    [ ] The list holds only limitations that one or two short sentences
+        state completely. A limitation that needs a reason, a condition,
+        or a workaround with steps has a section
+    [ ] The page has no known issues and no limits of a single platform.
+        It links to those pages
+    [ ] The "Limitations" section of the module overview links to the
+        page
+    [ ] The page is first in the "Platform Notes and Known Limitations"
+        slot of the module TOC page
+*/
+
+/*!
+\page {module}-known-limitations.html
+\title {Qt Module Name} Known Limitations
+\brief What {Qt Module Name} does not support in Qt {version}, and
+       what to use instead.
+
+This page lists what {Qt Module Name} does not do, or does only up
+to a point, in Qt {version}. Read it before you decide to use the
+module for {the kind of application}.
+
+For bugs that have a workaround, see
+\l{Troubleshooting {Qt Module Name}}. For the limits of a single
+platform, see the platform notes, such as
+\l{{Qt Module Name} on {Platform}}.
+
+\section1 {Name of the limitation, for example "Data Size"}
+
+{The limit as a fact: what is not supported, or the number and the
+conditions under which it is true.}
+
+{Who reaches the limit, and when: the kind of application or the
+feature.}
+
+{Optional. The reason in one sentence, if it helps the reader plan:
+the design, a platform, or a feature that is not implemented yet.}
+
+{The workaround or the alternative, with a link, for example to
+another Qt module or API. If there is none, say so.}
+
+\section1 {Name of the next limitation}
+
+{Use the same pattern: the limit, who reaches it, the reason, and
+the workaround. The most important limitation comes first.}
+
+\section1 Other Limitations
+
+\list
+    \li {A simple limitation in one or two short sentences, for
+        example: "{Feature} is not supported. Use {alternative}
+        instead."}
+    \li {The next simple limitation.}
+\endlist
+
+\sa {Qt Module Name}, {Troubleshooting {Qt Module Name}},
+    {{Qt Module Name} on {Platform}}
+*/

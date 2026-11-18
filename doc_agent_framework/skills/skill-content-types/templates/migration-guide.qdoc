@@ -1,0 +1,158 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
+
+/*
+    Template: Migration guide
+    Based on "Qt Graphs Migration from Qt Charts"
+    (qtgraphs_migration_guide_2d.html), the model for Qt migration
+    guides, with ideas from The Good Docs Project "Release notes"
+    and "Changelog" templates (https://gitlab.com/tgdp/templates).
+
+    Before you publish, have the page checked with qt-doc-reviewer
+    and reviewed by the module owner.
+
+    How to use
+    - Write a migration guide when a module replaces another module.
+      The guide moves an existing application from the old module to
+      the new one.
+    - Put the content in the order in which the reader needs it:
+      1. Changes to the import statement and the build system. The
+         reader cannot compile anything before these are done.
+      2. Features that the new module does not have. The reader must
+         know early whether a migration is possible at all.
+      3. API changes that affect all code, such as theming or scoped
+         enums.
+      4. One section for each feature, with complete code before and
+         after the migration. Show whole samples, not parts of them,
+         so that the reader can compare them with their own code.
+    - Mark each change in behavior with a comment in the new code,
+      where the reader sees it. The axis range comments in the
+      Qt Graphs guide are an example.
+    - Start the old code sample with "With {Old Module}:" and the new
+      one with "With {New Module}:". The reader then always knows
+      which side they are reading.
+    - File name: {newmodule}-migration-guide.html. The title is
+      "{New Module} Migration from {Old Module}". If one guide for
+      each part of the module is needed, add a suffix, as in
+      qtgraphs_migration_guide_2d.html.
+    - The "Changes to {Qt Module Name}" page of a new Qt version
+      (*-changes-qt6.html) and a "Porting to Qt {N}" guide are not
+      migration guides. They have no template here; see
+      skill-qdoc/references/stub-patterns.md.
+
+    Quality checklist
+    [ ] The import and build changes come first
+    [ ] The page lists all missing features, with the release
+    [ ] Each feature section has complete code before and after the
+        migration
+    [ ] Comments in the new code mark each change in behavior
+    [ ] Each change says why, if the reason is not obvious
+    [ ] The module overview links to the page
+*/
+
+/*!
+\page {newmodule}-migration-guide.html
+\title {New Module} Migration from {Old Module}
+\brief Migrate an application from {Old Module} to
+{New Module}.
+
+{Old Module} and {New Module} have a different API and different
+features. This article describes the differences and shows how to
+migrate {Old Module} code to {New Module}.
+
+\section1 QML Import Statement
+
+The import statement in {Old Module}:
+
+\code
+import {OldModule}
+\endcode
+
+changes to this in {New Module}:
+
+\code
+import {NewModule}
+\endcode
+
+\section1 CMake Module Inclusion
+
+The CMake lines in {Old Module}:
+
+\code
+find_package(Qt6 REQUIRED COMPONENTS {OldComponent})
+target_link_libraries(mytarget PRIVATE Qt6::{OldComponent})
+\endcode
+
+change to these in {New Module}:
+
+\code
+find_package(Qt6 REQUIRED COMPONENTS {NewComponent})
+target_link_libraries(mytarget PRIVATE Qt6::{NewComponent})
+\endcode
+
+\section1 qmake Module Inclusion
+
+The qmake line in {Old Module}:
+
+\code
+QT += {oldmodule}
+\endcode
+
+changes to this in {New Module}:
+
+\code
+QT += {newmodule}
+\endcode
+
+\section1 Features Missing in {New Module}
+
+{New Module} does not have these {Old Module} features in Qt
+{version}:
+
+\list
+    \li {Missing feature 1}
+    \li {Missing feature 2}
+    \li {Missing feature 3}
+\endlist
+
+{If support is planned, say so and name the release. If a feature
+was removed on purpose, name what to use instead.}
+
+\section1 {API change that affects all code, for example theme APIs}
+
+{Describe the change that affects all migrated code, and why it was
+made. Add one such \section1 for each change of this kind, for
+example theming, scoped enums, or ownership rules.}
+
+\section1 Migrating {Feature Area} in {QML or C++}
+
+This section shows how to migrate your {Old Module} code to
+{New Module}.
+
+\section2 Migrating {specific series, type, or pattern}
+
+These code samples implement the same {thing}.
+
+With {Old Module}:
+
+\code
+{A complete sample with the old API, not a part of one. The reader
+compares it with their own code.}
+\endcode
+
+With {New Module}:
+
+\code
+{The same complete sample with the new API.
+// Mark each change in behavior with a comment here, where the
+// reader sees it. For example: the new API does not calculate
+// the visible axis range, so set it here.}
+\endcode
+
+\section2 Migrating {next specific series, type, or pattern}
+
+{Repeat the complete before and after samples for each feature
+that a real application is likely to use.}
+
+\sa {{New Module}}, {{Old Module}}
+*/

@@ -60,6 +60,12 @@ Every prose type (C1-C9, C12) shares:
 - **G (LLM):** G1, G2, G5, G6, G7, G8, G14, G19, G20, G21, G22, G26, G27, G30.
 - **Images:** R22, R24, R26, G11 wherever an image appears.
 
+A hand-written `\page` or `\group` also has a content type (module
+overview, how-to, tutorial, and so on) in
+[`skill-content-types`](../skill-content-types/SKILL.md), which maps each
+content type to one C-rule here. That skill adds advisory
+definition-of-done checks; it does not change which R- and G-rules run.
+
 ## How agents use this skill
 
 1. Detect the C type for each `/*! */` block or `.qdoc` page. State it.
