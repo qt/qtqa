@@ -1,6 +1,12 @@
 extends: spelling
 message: "Did you really mean '%s'?"
 level: error
+# Case-insensitive Qt terms live in config/dictionaries/qt.{dic,aff}. A
+# lowercase entry also accepts its capitalized and all-caps forms.
+# append keeps Vale's built-in en_US dictionary.
+dictionaries:
+  - qt
+append: true
 filters:
   # Ignore all alternateCase or AlternateCase words.
   - '[a-z]+[A-Z][a-z].*\b'
