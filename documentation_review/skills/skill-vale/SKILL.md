@@ -2,7 +2,7 @@
 name: skill-vale
 description: Generic Vale configuration reference — config file resolution, StylesPath, vale sync, format detection, MinAlertLevel, exit codes, and common error diagnosis
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # skill-vale
@@ -70,13 +70,6 @@ cd <vale_linter_config-path>
 $VALE_QDOC_BIN --config=.vale-qdoc.ini sync
 ```
 
-**What sync does:**
-
-- Style-only packages (e.g. `Microsoft`): extracts the style folder into
-  `StylesPath/Microsoft/`
-- Config-only packages: adds files to `StylesPath/.vale-config/`
-- Complete packages: merges both
-
 **Sync does not run automatically** — if `styles/Microsoft/` is absent,
 rules from that package silently produce no alerts.
 
@@ -104,13 +97,13 @@ in `BasedOnStyles`.
 **Confirm a rule exists:**
 
 ```sh
-ls <StylesPath>/Qt/QDocBrief.yml
+ls <StylesPath>/Qt/Structure/QDocBrief.yml
 ```
 
 **Confirm a rule's severity:**
 
 ```sh
-grep 'level:' <StylesPath>/Qt/QDocBrief.yml
+grep 'level:' <StylesPath>/Qt/Structure/QDocBrief.yml
 ```
 
 Note: `--output=line` does not include severity in its output. Always look it
@@ -127,14 +120,15 @@ Map unknown extensions to a supported format in `.vale.ini`:
 
 ```ini
 [formats]
-qdoc    = md
-qdocinc = md
 cpp     = qdoc
+qml     = qdoc
 ```
 
-The patched Vale build adds `qdoc` as a built-in format. Standard Vale does
-not recognise `.qdoc` or `.qdocinc` files — they are treated as plain text,
-meaning markup-scoped rules (headings, paragraphs) do not fire.
+Vale has `qdoc` as a built-in format: `.qdoc` and `.qdocinc` files parse as
+QDoc without a `[formats]` entry. Do not map them
+to another format such as `md`; that replaces the QDoc parser. Source files
+mapped to `qdoc` also need a tree-sitter grammar (`Grammars = cpp, javascript`
+plus `vale sync`); see skill-vale-qdoc.
 
 **Verify format routing:**
 
@@ -183,7 +177,7 @@ Check stderr for the error message.
 | Sync packages | `$VALE_QDOC_BIN --config=<ini> sync` |
 | Lint with explicit config | `$VALE_QDOC_BIN --config=<ini> --output=line <file>` |
 | Treat file as plain text | `$VALE_QDOC_BIN --ignore-syntax <file>` |
-| Filter by rule | `$VALE_QDOC_BIN --filter='Rule == "Qt.QDocBrief"' <file>` |
+| Filter by rule | `$VALE_QDOC_BIN --filter='Rule == "Qt.Structure.QDocBrief"' <file>` |
 
 ---
 
@@ -210,13 +204,6 @@ Possible causes (check in order):
 Vale searched from the current directory up to the filesystem root and found
 no config file. Use `--config` to point directly to the correct `.vale.ini`.
 
-### Rule fires twice on the same line
-
-Known parser bug in Vale's `GetComments` for broad-scoped rules applied to
-`\brief`, `\title`, and `\section*` lines. Deduplicate by
-`(file, line, col, check)` before presenting results — this is not fixable
-from config.
-
 ---
 
 ## YAML rule authoring pitfalls
@@ -233,6 +220,9 @@ from config.
 
 ## Version History
 
+- **v1.1** (2026-11-26): `qdoc` is a built-in format in standard Vale
+  - Removed the patched-build claim and the `qdoc = md` mapping example
+  - Source files mapped to `qdoc` need a tree-sitter grammar
 - **v1.0** (2026-03-30): Initial version
   - Vale config file resolution and `ls-config` debugging
   - `StylesPath` resolution and common symptoms of misconfiguration

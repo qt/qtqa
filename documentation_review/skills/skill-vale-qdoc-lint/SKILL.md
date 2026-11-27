@@ -1,17 +1,17 @@
 ---
 name: skill-vale-qdoc-lint
 description: >-
-  Vale binary setup, qtqa sparse-clone procedure, persisted config,
-  pre-commit hook installation, lint commands, annotated diff and
+  Vale binary check and install, qtqa sparse-clone procedure, persisted
+  config, pre-commit hook installation, lint commands, annotated diff and
   grouped report formats, known caveats
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # skill-vale-qdoc-lint
 
-Knowledge for the `vale-qdoc-linter` agent: detecting and installing the
-patched Vale binary, running Vale on QDoc sources, and formatting the results.
+Knowledge for the `vale-qdoc-linter` agent: checking and installing Vale,
+running Vale on QDoc sources, and formatting the results.
 
 ---
 
@@ -28,11 +28,14 @@ they are not asked again on subsequent runs.
 
 ```json
 {
-  "vale_qdoc_bin": "/path/to/vale-qdoc",
+  "vale_qdoc_bin": "/path/to/vale",
   "qtqa_path": "/path/to/qtqa",
   "vale_config_path": "/path/to/qtqa/vale_linter_config/.vale-qdoc.ini"
 }
 ```
+
+`vale_qdoc_bin` keeps its name for compatibility with the pre-commit hook,
+which reads it. It holds the path to the standard Vale binary.
 
 ### Read at startup
 
@@ -61,52 +64,75 @@ If a saved value is stale, inform the user and re-run the relevant setup step.
 
 ---
 
-## Patched Vale binary
+## Vale binary
 
-System Vale does **not** have QDoc parser support. The patched build is
-required for `.qdoc`, `.qdocinc`, `.qml`, and `.cpp` doc-comment linting.
+Requires the standard Vale release, version 3.23.0 or later. No special build
+is needed.
 
 ### Detection
 
 ```sh
 VALE_BIN="${VALE_QDOC_BIN:-$(command -v vale 2>/dev/null)}"
-$VALE_BIN --version   # patched build version string contains "qdocsupport"
+VALE_VER=$($VALE_BIN --version | sed -E 's/[^0-9]*([0-9]+\.[0-9]+\.[0-9]+).*/\1/')
+printf '3.23.0\n%s\n' "$VALE_VER" | sort -V | head -n 1   # must print 3.23.0
 ```
 
-### Download
+If the command prints anything other than `3.23.0`, the binary is older than
+3.23.0. Offer to upgrade it (see Install). Then run the probe.
 
-Releases: https://github.com/veshivas/vale/releases
-
-Resolve the latest release by `published_at` timestamp (includes pre-releases):
-```sh
-TAG=$(curl -fsSL https://api.github.com/repos/veshivas/vale/releases \
-      | python3 -c "
-import json, sys
-releases = json.load(sys.stdin)
-latest = max(releases, key=lambda r: r['published_at'])
-print(latest['tag_name'])
-")
-VER=${TAG#v}   # strip leading "v" for asset filenames
-```
-
-| OS + arch       | Asset                                          |
-|-----------------|------------------------------------------------|
-| macOS (any)     | `vale_${VER}_macOS_all.tar.gz`                 |
-| Linux x86_64    | `vale_${VER}_Linux_64-bit.tar.gz`              |
-| Linux ARM64     | `vale_${VER}_Linux_arm64.tar.gz`               |
-| Windows x86_64  | `vale_${VER}_Windows_64-bit.zip`               |
-
-Base URL: `https://github.com/veshivas/vale/releases/download/${TAG}/`
-
-Binary inside archive: `vale` (Linux/macOS) or `vale.exe` (Windows).
+### Probe: confirm the binary and config lint QDoc
 
 ```sh
-# macOS — installed as vale-qdoc to avoid shadowing system vale
-curl -L <base-url>/<asset> | tar -xz -C ~/.local/bin/ vale
-mv ~/.local/bin/vale ~/.local/bin/vale-qdoc
-chmod +x ~/.local/bin/vale-qdoc
-export VALE_QDOC_BIN=~/.local/bin/vale-qdoc
+PROBE_DIR=$(mktemp -d)
+printf '/*!\n    \\page t.html\n    \\title T\n\n    \\brief Returns the value\n*/\n' \
+    > "$PROBE_DIR/probe.qdoc"
+$VALE_BIN --config="$VALE_CONFIG_PATH" --output=line "$PROBE_DIR/probe.qdoc"
 ```
+
+The output must include `Qt.Structure.QDocBrief`. If the version check passed
+but the probe does not report it, the config is wrong. Stop and fix that
+before linting.
+
+### Install (if missing or older than 3.23.0)
+
+Install the standard release from a package manager. Ask approval first.
+
+| Platform | Command |
+|----------|---------|
+| macOS    | `brew install vale` (or `brew upgrade vale`) |
+| Windows  | `choco install vale`, or the release archive from https://github.com/vale-cli/vale/releases |
+| Linux    | Release archive from https://github.com/vale-cli/vale/releases |
+
+Other options: https://vale.sh/docs/vale-cli/installation/. Re-run the
+version check and the probe after installing.
+
+### `.cpp`, `.h`, and `.qml` files
+
+On Vale 3.27.0 and later, `vale sync` downloads the tree-sitter grammars
+that the config lists. On 3.23.0 to 3.26.x, skip the `Grammars` entry; only
+the `[formats]` entries apply. Without a grammar, Vale prints this warning
+and QDoc scopes are missing:
+
+```
+W101 grammar "cpp" is not installed; add 'Grammars = cpp' to .vale.ini and run 'vale sync'
+```
+
+Full QDoc linting of these files needs both entries in `.vale-qdoc.ini`:
+
+```ini
+Grammars = cpp, javascript
+
+[formats]
+cpp = qdoc
+cxx = qdoc
+h = qdoc
+qml = qdoc
+```
+
+Then run `vale sync`.
+
+If the config lacks these entries, tell the user that `.cpp`/`.h`/`.qml`
+results are incomplete. Do not edit the shared qtqa config without approval.
 
 ---
 
@@ -134,9 +160,10 @@ cd <directory>
 git sparse-checkout set vale_linter_config
 ```
 
-### Microsoft style package (vale sync)
+### Style packages and grammars (vale sync)
 
-Required before first use. Check whether `styles/Microsoft/` exists; if not:
+Required before first use, and again after `Packages` or `Grammars` change
+in the config. Check whether `styles/Microsoft/` exists; if not:
 ```sh
 cd <vale_linter_config-path>
 $VALE_QDOC_BIN --config=.vale-qdoc.ini sync
@@ -147,7 +174,7 @@ $VALE_QDOC_BIN --config=.vale-qdoc.ini sync
 ## Environment variables
 
 ```sh
-export VALE_QDOC_BIN=/path/to/vale-qdoc          # patched binary
+export VALE_QDOC_BIN=/path/to/vale              # the standard Vale binary
 export VALE_CONFIG_PATH=/path/to/qtqa/vale_linter_config/.vale-qdoc.ini
 ```
 
@@ -164,6 +191,12 @@ Always verify after setup.
 
 The hook (`vale_linter_config/vale-pre-commit`) lints only changed lines of
 staged files — column-precise for single-line edits.
+
+**Ask the user before installing the hook.** Never install it as part of
+another command, such as `setup` or `lint`. Install it only when the user
+explicitly agrees. Name the target repository and say whether an existing
+`pre-commit` hook will be changed. A hook runs on every commit in that
+repository and can block commits.
 
 ### Check first
 ```sh
@@ -186,8 +219,7 @@ Then make it executable: `chmod +x <repo>/.git/hooks/pre-commit`.
 
 ### Existing hook (e.g. clang-format) — prepend
 
-Add at the **very top**, before any early exits (clang-format has an `exit 0`
-guard that would swallow anything placed after it):
+Add at the **very top**, before any early exits:
 ```sh
 "<qtqa>/vale_linter_config/vale-pre-commit" || exit 1
 ```
@@ -219,13 +251,15 @@ $VALE_QDOC_BIN --config=$VALE_CONFIG_PATH --output=line <file1> <file2> ...
 ### Output format (`--output=line`)
 
 ```
-/abs/path/file.qdoc:16:35:Qt.QDocBrief:Brief descriptions should end with a period.
+/abs/path/file.qdoc:16:35:Qt.Structure.QDocBrief:Brief descriptions should end with a period.
 ```
 
 Fields: `filepath:line:col:check:message`. **Severity is absent.**
 
-To look up severity: read `level:` from `styles/<Style>/<Rule>.yml`
-(e.g. `styles/Qt/QDocBrief.yml` → `level: warning`).
+To look up severity: read `level:` from the rule's YAML file. For
+`Qt.<Group>.<Rule>`, that is `styles/Qt/<Group>/<Rule>.yml` (e.g.
+`styles/Qt/Structure/QDocBrief.yml` → `level: warning`). For other styles,
+`styles/<Style>/<Rule>.yml`.
 
 ---
 
@@ -242,7 +276,7 @@ diff --git a/doc/src/myfile.qdoc b/doc/src/myfile.qdoc
  /*!
 -    \brief Old brief description
 +    \brief New brief without period
-^^^ warning  Qt.QDocBrief: Brief descriptions should end with a period.
+^^^ warning  Qt.Structure.QDocBrief: Brief descriptions should end with a period.
      \since 6.8
 ```
 
@@ -250,8 +284,8 @@ diff --git a/doc/src/myfile.qdoc b/doc/src/myfile.qdoc
 
 ```
 doc/src/myfile.qdoc
-  16:35   warning   Qt.QDocBrief       Brief descriptions should end with a period.
-  23:1    warning   Microsoft.Passive  In general, use active voice.
+  16:35   warning   Qt.Structure.QDocBrief  Brief descriptions should end with a period.
+  23:1    warning   Microsoft.Passive       In general, use active voice.
 
 1 file, 2 issues.
 ```
@@ -259,10 +293,6 @@ doc/src/myfile.qdoc
 ### Deduplication
 
 Deduplicate alerts by `(file, line, col, check)` before formatting.
-**Why**: broad-scoped rules (e.g. `Microsoft.We`) fire twice on `\brief`,
-`\title`, and `\section*` lines due to a known parser bug in Vale's
-`GetComments` (`internal/lint/code/comments.go`). This is not fixable from
-config alone.
 
 ---
 
@@ -270,14 +300,23 @@ config alone.
 
 - **`Microsoft.OxfordComma`** is `level: suggestion`. Only shown when
   `MinAlertLevel = suggestion` in `.vale-qdoc.ini`.
-- **`.cpp`/`.h` linting** requires `cpp = qdoc` in `[formats]` and the
-  patched Vale build. Standard Vale ignores `.cpp` doc-comment blocks.
-- **`--output=line` lacks severity** — always look it up from rule YAML.
+- **Parser artifact**: a QDoc command removed from the prose (e.g. `\note`)
+  can leave two spaces in Vale's view of the text. `Qt.Mechanics.Spacing`
+  then reports a double space that is not in the file. Check the raw line
+  before fixing.
 
 ---
 
 ## Version History
 
+- **v1.1** (2026-11-26): Standard Vale replaces the patched build
+  - Verified with Vale 3.27.0: QDoc parsing is in the standard release
+  - Minimum Vale 3.23.0, from the release notes; version check in Detection
+  - Removed the patched-build download procedure and asset table
+  - QDoc probe (`Qt.Structure.QDocBrief`) kept as the config check
+  - Install via package manager; `Grammars` and `[formats]` entries for `.cpp`/`.h`/`.qml`
+  - Rule names and severity lookup path updated to `Qt.<Group>.<Rule>`
+  - Caveats: OxfordComma test failure, `\note` spacing artifact
 - **v1.0** (2026-03-30): Initial version
   - Persisted config (`~/.vale-qdoc-agent.json`): fields, read/write/stale handling
   - Patched Vale binary: detection, download procedure, asset table by platform

@@ -1,64 +1,72 @@
 ---
 name: skill-vale-qdoc
-description: Vale QDoc parser fork reference — file routing by extension, QDoc scopes produced, code block exclusion, sentence-rule requirements, and common rule-not-firing causes
+description: Vale QDoc parser reference — file routing by extension, grammars, QDoc scopes produced, code block exclusion, and common rule-not-firing causes
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # skill-vale-qdoc
 
-Reference for the vale-qdoc fork — the patched Vale build with QDoc parser
-support. Covers file routing, scopes, config, and common lint issues.
+Reference for how Vale parses QDoc: file routing, scopes, config, and
+common lint issues.
 
 ---
 
 ## File routing
 
-| Extension | Linted by default | Notes |
-|-----------|-------------------|-------|
-| `.qdoc`, `.qdocinc` | Yes | Full QDoc markup pipeline |
-| `.cpp`, `.qml` | Yes, with opt-in | Requires `[formats]` entry (see below) |
-| `.h`, `.cxx`, `.cc` | No | Add via `[formats]` the same way as `.cpp` |
-
-Standard Vale treats `.qdoc` and `.qdocinc` as plain text — always use the
-patched build.
+| Extension | QDoc-aware | Needs |
+|-----------|------------|-------|
+| `.qdoc`, `.qdocinc` | Yes | Nothing extra |
+| `.cpp`, `.h`, `.cxx`, `.cc` | Yes, with opt-in | `[formats]` entry and `Grammars = cpp` |
+| `.qml` | Yes, with opt-in | `qml = qdoc` in `[formats]` and `Grammars = javascript` |
 
 ### Enabling C++ and QML linting
 
-Add to `.vale-qdoc.ini`:
+Add to `.vale-qdoc.ini`, then run `vale sync` to download the grammars:
 
 ```ini
+Grammars = cpp, javascript
+
 [formats]
-cpp  = qdoc
-qml  = qdoc
-h    = qdoc
-cxx  = qdoc
+cpp = qdoc
+cxx = qdoc
+h   = qdoc
+qml = qdoc
 ```
 
-Only `/*!...*/` doc-comment blocks are routed through the QDoc pipeline.
-Regular `//` and `/* */` comments are skipped — they are not QDoc
-documentation.
+Without the grammar, Vale prints
+`W101 grammar "cpp" is not installed` (or `"javascript"` for `.qml`) and reads
+comments by their delimiters only. Without `qml = qdoc`, a `.qml` file's
+comments get no QDoc scopes even when the grammar is installed.
+
+Only `/*!...*/` doc-comment blocks go through the QDoc pipeline.
 
 ---
 
 ## Scopes produced
 
-Rules target specific QDoc commands via these scopes:
+The QDoc parser exposes these scopes:
 
-| Scope | QDoc command |
-|-------|-------------|
-| `text.comment.heading` | `\section1`–`\section6` |
-| `text.comment.brief` | `\brief` |
-| `text.comment.note` | `\note` |
-| `text.comment.warning` | `\warning` |
-| `text.comment.title` | `\title` |
-| `text.comment.block` | General multi-line prose (enables sentence rules) |
-| `text.comment.line` | General single-line text |
-| `meta.image` | `\image` / `\inlineimage` filename (no alt text only) |
-| `meta.anchor` | `\target` / `\keyword` argument |
+| QDoc source | Scopes |
+|-------------|--------|
+| `\title` | `heading.h1`, `doc(h1)` |
+| `\section1`, `\section2`, … | `heading.h2`, `heading.h3`, … (`doc(h2)`, …) |
+| `\brief` | `text.class.brief`, `doc(div.brief)` |
+| `\note` | `doc(div.note)` |
+| `\warning` | `doc(div.warning)` |
+| Prose paragraphs (also brief, note, warning text) | `paragraph`, `doc(p)` |
+| `\target` / `\keyword` argument | `meta.anchor` |
+| `\image` / `\inlineimage` file name | `meta.image` |
+| Image alt text | `text`, `sentence` only (not `paragraph`) |
+| `\code`…`\endcode` content | `raw` only |
 
-`meta.*` scopes prevent prose rules (`Vale.Terms`, `Microsoft.*`) from
-firing on image filenames and anchor identifiers.
+All prose, headings included, is also in `text`, `sentence`, and `raw`.
+
+`meta.*` scopes keep prose rules (`Vale.Terms`, `Microsoft.*`) off image file
+names and anchor identifiers.
+
+To check a scope yourself, write a throwaway `existence` rule with that
+`scope:` and a broad token, and run it on a small `.qdoc` file.
 
 ---
 
@@ -67,21 +75,15 @@ firing on image filenames and anchor identifiers.
 ### Code block content is excluded
 
 Text inside `\code`…`\endcode`, `\badcode`…`\endcode`, and
-`\qml`…`\endqml` blocks is not linted. `\badcode` ends with `\endcode`,
-not `\endbadcode`. `\snippet` has no end counterpart.
+`\qml`…`\endqml` blocks reaches only the `raw` scope. Rules scoped to
+`text`, `paragraph`, or `sentence` do not see it. `\badcode` ends with
+`\endcode`, not `\endbadcode`. `\snippet` has no end counterpart.
 
-### Sentence-scope rules require multi-line prose
+### Removed commands can leave double spaces
 
-Rules using `scope: sentence` (e.g. `Microsoft.OxfordComma`,
-`Microsoft.SentenceLength`) only fire on `text.comment.block` — full prose
-spanning a `/*!...*/` block. They do not fire on single-line scopes
-(`heading`, `brief`, `title`).
-
-### Duplicate alerts
-
-Duplicate alerts for `\brief`, `\note`, and `\warning` were fixed in
-v3.14.2-qdocsupport-alpha1. If duplicates appear for any command, report
-them as a bug.
+A command removed from prose, such as `\note` after a sentence-ending period,
+leaves two spaces in the text Vale sees. `Qt.Mechanics.Spacing` then reports
+a double space that the file does not contain. Check the raw line.
 
 ---
 
@@ -95,13 +97,13 @@ For issues not specific to QDoc — config file resolution, `StylesPath`,
 
 ## Common "rule not firing" causes
 
-1. **Wrong extension** — `.cpp`/`.qml`/`.h` not mapped in `[formats]`; file
-   treated as plain C++ code, not QDoc.
-2. **Rule scoped too narrowly** — a rule scoped to `text.comment.brief` will
-   not fire on `text.comment.line` or `text.comment.block`.
-3. **Content inside a code block** — excluded from linting by design.
-4. **Sentence rule on a one-line brief** — `scope: sentence` requires
-   multi-line prose; single-line commands are not sentence-segmented.
+1. **Missing grammar or format entry** — `.cpp`/`.h`/`.qml` without
+   `Grammars` or a `[formats]` entry; look for `W101` in the output.
+2. **Rule scoped too narrowly** — a rule scoped to `text.class.brief` will
+   not fire on `paragraph` text outside the brief.
+3. **Content inside a code block** — only `raw` sees it.
+4. **Alt text under a `paragraph` rule** — image alt text is in `text` and
+   `sentence`, not `paragraph`.
 5. **`MinAlertLevel` too high** — check the rule's `level:` in its `.yml`
    file and compare against `MinAlertLevel` in `.vale-qdoc.ini`.
 
@@ -109,6 +111,12 @@ For issues not specific to QDoc — config file resolution, `StylesPath`,
 
 ## Version History
 
+- **v1.1** (2026-11-26): Standard Vale, verified scopes
+  - QDoc parsing is in the standard Vale release; removed the fork framing
+  - Routing table: `Grammars` requirement for `.cpp`/`.h`/`.qml`; `qml = qdoc`
+  - Scopes table replaced with scopes verified on Vale 3.27.0
+    (`text.comment.*` scopes are not produced)
+  - Caveats: removed-command double spaces; duplicate alerts not observed
 - **v1.0** (2026-03-30): Initial version
   - File routing table for `.qdoc`, `.qdocinc`, `.cpp`, `.qml`, `.h`, `.cxx`
   - Enabling C++ and QML linting via `[formats]`
@@ -117,4 +125,3 @@ For issues not specific to QDoc — config file resolution, `StylesPath`,
   - Key caveats: code block exclusion, sentence-scope rules, duplicate alerts
   - Cross-reference to skill-vale for generic Vale issues
   - Common "rule not firing" causes
-

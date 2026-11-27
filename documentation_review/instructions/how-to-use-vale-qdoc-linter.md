@@ -1,6 +1,7 @@
 # How to Use Vale QDoc Linter Agent
 
-Lint QDoc source files using the patched Vale build with QDoc parser support.
+Lint QDoc source files with Vale. The standard Vale release parses QDoc;
+the agent requires Vale 3.23.0 or later.
 Checks prose style, grammar, and QDoc-specific rules against staged changes,
 individual files, or an entire directory tree.
 
@@ -15,8 +16,8 @@ documentation_review/
         └── SKILL.md
 ```
 
-The agent will guide you through setup if the patched Vale binary or qtqa
-config is not yet available.
+The agent will guide you through setup if Vale or the qtqa config is not
+yet available.
 
 ---
 
@@ -106,16 +107,21 @@ Files covered: `.qdoc`, `.qdocinc`, `.qml`, `.cpp`, `.h`, `.cc`, `.cxx` (doc-com
 
 ## Setup Workflow
 
-When the patched Vale binary or config is not yet available, the agent
-walks through setup step by step — **asking approval before each action**:
+When Vale or the config is not yet available, the agent walks through
+setup step by step — **asking approval before each action**:
 
-1. Detects whether the latest patched Vale binary is installed.
-2. Downloads the correct binary for your platform if missing.
+1. Detects whether Vale is installed and is version 3.23.0 or later.
+2. Installs or upgrades the standard release from a package manager if
+   needed (for example, `brew install vale` or `brew upgrade vale`).
 3. Asks whether qtqa is already cloned somewhere on your filesystem.
    If yes, uses that clone (checks out `dev`). If not, does a shallow
    sparse clone of `vale_linter_config/` only.
 4. Downloads the Microsoft style package via `vale sync` if missing.
-5. Offers to save all answers to `~/.vale-qdoc-agent.json` so setup is
+5. Lints a short test file to confirm that Vale and the config together
+   report QDoc issues.
+6. Checks that the config has the entries that `.cpp`, `.h`, and `.qml`
+   files need.
+7. Offers to save all answers to `~/.vale-qdoc-agent.json` so setup is
    not repeated next time.
 
 ---
@@ -209,10 +215,11 @@ using vale-qdoc-linter.
   writes happen without confirmation.
 - Setup answers are saved to **`~/.vale-qdoc-agent.json`** and reused on
   subsequent runs. Saved paths are validated on startup.
-- **Standard Vale** does not understand `.qdoc` files — always use the
-  latest patched build from the veshivas/vale releases.
-- Duplicate alerts for `\brief`, `\title`, and `\section*` text are
-  **automatically deduplicated** in the report.
+- **Vale 3.23.0 or later** is required (verified with 3.27.0). It parses
+  `.qdoc` and `.qdocinc` files with no extra setup. On Vale 3.27.0 or later,
+  `.cpp`, `.h`, and `.qml` files also need `Grammars = cpp, javascript` in
+  the config, followed by `vale sync`.
+- Alerts are deduplicated in the report as a safeguard.
 - **`python3` must be on PATH** — the pre-commit hook requires it (not
   listed in the Vale README).
 
@@ -222,10 +229,10 @@ using vale-qdoc-linter.
 
 - Agent: `documentation_review/agents/vale-qdoc-linter.md` (in qtqa)
 - Skill: `documentation_review/skills/skill-vale-qdoc-lint/SKILL.md` (in qtqa)
-- Patched Vale releases: https://github.com/veshivas/vale/releases
+- Vale installation: https://vale.sh/docs/vale-cli/installation/
 - Vale documentation: https://vale.sh/docs/
 - Qt Writing Guidelines: https://wiki.qt.io/Qt_Writing_Guidelines
 
 ---
 
-**Version**: 1.0
+**Version**: 1.1
