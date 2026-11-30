@@ -1,0 +1,22 @@
+- name: flags a term or token that should be avoided
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        The item updates its geometry first, before layout runs, and so on.
+    */
+  contains: Qt.Language.Avoid
+
+- name: stays silent some terms or tokens
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        This property holds whether the widget or backend is visible.
+    */
+  absent:
+    - Qt.Language.Avoid

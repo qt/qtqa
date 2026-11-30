@@ -1,0 +1,4 @@
+extends: Microsoft.Avoid
+tokens-:
+  - backend
+# to append new tokens to the list, use "tokens+".
