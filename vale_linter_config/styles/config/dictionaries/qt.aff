@@ -2,3 +2,11 @@ SET UTF-8
 
 SFX P Y 1
 SFX P 0 's .
+
+SFX S Y 6
+SFX S y ies [^aeiou]y
+SFX S 0 s [aeiou]y
+SFX S 0 es [sxz]
+SFX S 0 es [cs]h
+SFX S 0 s [^sxzyh]
+SFX S 0 s [^cs]h
