@@ -20,3 +20,115 @@
     */
   absent:
     - Qt.Language.WordyQuantifier
+
+# Tokens inherited from Microsoft.Wordiness through `extends`.
+
+- name: flags inherited Wordiness token "a large number of"
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        This function takes a large number of arguments.
+    */
+  contains: Qt.Language.WordyQuantifier
+
+- name: flags inherited Wordiness token "in order to"
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Call init() in order to start the engine.
+    */
+  contains: Qt.Language.WordyQuantifier
+
+- name: flags inherited Wordiness token "utilize"
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        You can utilize the cache here.
+    */
+  contains: Qt.Language.WordyQuantifier
+
+- name: flags inherited Wordiness token "due to the fact that"
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        It fails due to the fact that the file is missing.
+    */
+  contains: Qt.Language.WordyQuantifier
+
+- name: flags inherited Wordiness token "whether or not"
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Check whether or not the file exists.
+    */
+  contains: Qt.Language.WordyQuantifier
+
+- name: flags inherited Wordiness token "prior to"
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Call init() prior to using the engine.
+    */
+  contains: Qt.Language.WordyQuantifier
+
+- name: flags inherited Wordiness token "with regard to"
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Behavior with regard to threading is unchanged.
+    */
+  contains: Qt.Language.WordyQuantifier
+
+- name: flags inherited Wordiness token "take into account"
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        The layout does take into account the margins.
+    */
+  contains: Qt.Language.WordyQuantifier
+
+- name: flags inherited Wordiness token "all of"
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        All of the items are copied.
+    */
+  contains: Qt.Language.WordyQuantifier
+
+- name: flags inherited Wordiness token "all of a sudden"
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        The window closed all of a sudden.
+    */
+  contains: Qt.Language.WordyQuantifier

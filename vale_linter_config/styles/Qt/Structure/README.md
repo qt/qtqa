@@ -160,7 +160,7 @@ instead of duplicating its logic:
 | Overlap | Evidence | Fix |
 |---|---|---|
 | `ListItemPunctuation`'s trailing-`;` check vs. `Microsoft.Semicolon` (`scope: sentence`, already enabled) | Both rules matched the same line (`\li First item;`): `Microsoft.Semicolon` at col 40, `ListItemPunctuation` at col 5 | Dropped the `;` alternative from `ListItemPunctuation.yml`. It now only flags the trailing comma-before-conjunction case, which Microsoft has no rule for. |
-| `WordyFillers`'s `'a lot of'` token vs. `Microsoft.Wordiness` (`substitution`, already enabled) | Same class of entry Wordiness already carries (`a (?:large)? number of: many`) | Moved `a lot of` into a new `Qt.Language.WordyQuantifier`, which `extends: Microsoft.Wordiness` with `swap+: {a lot of: many}` instead of a standalone `existence` check. |
+| `WordyFillers`'s `'a lot of'` token vs. `Microsoft.Wordiness` (`substitution`; no longer enabled directly in `.vale-qdoc.ini`, its swaps are inherited through `Qt.Language.WordyQuantifier`) | Same class of entry Wordiness already carries (`a (?:large)? number of: many`) | Moved `a lot of` into a new `Qt.Language.WordyQuantifier`, which `extends: Microsoft.Wordiness` with `swap+: {a lot of: many}` instead of a standalone `existence` check. |
 
 Everything else was confirmed **not** a duplicate. The remaining rules either
 target QDoc structure with no HTML/prose analog in Microsoft's style
