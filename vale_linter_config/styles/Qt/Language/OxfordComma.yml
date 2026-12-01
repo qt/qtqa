@@ -8,7 +8,7 @@
 # ("the scope and the token URL") or are multi-word.
 extends: sequence
 message: "Use the Oxford comma in '%s'."
-link: https://learn.microsoft.com/en-us/style-guide/punctuation/commas
+link: https://wiki.qt.io/Qt_Documentation_Rules#Grammar
 level: suggestion
 scope: sentence
 tokens:

@@ -2,8 +2,8 @@
 # generic QML/JS types (object, var, string, list), never the underlying
 # C++ type. scope: raw matches the QDoc command line directly.
 extends: existence
-message: "Use the generic QML type instead of the C++ type '%s' in this signature (see R51)."
-link: https://wiki.qt.io/QML_Documentation_Style
+message: "Use the generic QML type instead of the C++ type '%s' in this signature."
+link: https://wiki.qt.io/Qt_Documentation_Rules#API_markup
 level: warning
 scope: raw
 nonword: true

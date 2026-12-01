@@ -14,7 +14,7 @@
 # about this either way, so a misplaced clause goes unnoticed.
 extends: existence
 message: "QDoc ignores this version bracket; it must immediately follow the command: \\deprecated [X] Description, or \\obsolete [X] Description."
-link: https://doc.qt.io/qt-6/20-qdoc-commands-contextcommands.html#deprecated-command
+link: https://wiki.qt.io/Qt_Documentation_Rules#QDoc_formatting
 level: error
 scope: 'text & doc(p)'
 vocab: false

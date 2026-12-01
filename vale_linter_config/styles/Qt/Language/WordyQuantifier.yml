@@ -6,5 +6,6 @@
 # check; see Qt.Language.WordyFillers for the fillers that have no fixed
 # replacement and stay a standalone existence rule.
 extends: Microsoft.Wordiness
+link: https://wiki.qt.io/Qt_Documentation_Rules#Verbose_phrases
 swap+:
   a lot of: many

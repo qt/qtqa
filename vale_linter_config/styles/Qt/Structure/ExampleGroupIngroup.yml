@@ -21,8 +21,8 @@
 # (see vale-source's qdoc.go qdocSkipLine), and RE2 has no lookaround to
 # express that AND/negation in one rule.
 extends: occurrence
-message: "Example group is missing \\ingroup all-examples (see R59)."
-link: https://doc.qt.io/qt-6/qdoc-guide-writing.html
+message: "Example group is missing \\ingroup all-examples."
+link: https://wiki.qt.io/Qt_Documentation_Rules#API_markup
 level: warning
 scope: raw
 token: '\\ingroup[ \t]+all-examples'

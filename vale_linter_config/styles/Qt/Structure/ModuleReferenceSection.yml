@@ -7,8 +7,8 @@
 # filename convention for module landing pages (verified against
 # qtwidgets-index.qdoc, qtcore-index.qdoc, qtxml-index.qdoc in qtbase/qtdeclarative).
 extends: occurrence
-message: "This page has no Reference section (see R58)."
-link: https://doc.qt.io/qt-6/qdoc-guide-writing.html
+message: "This page has no Reference section."
+link: https://wiki.qt.io/Qt_Documentation_Rules#API_markup
 level: warning
 scope: 'doc(section:has(> h2:contains("Reference")))'
 token: '(?s).'

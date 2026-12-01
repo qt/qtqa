@@ -1,5 +1,6 @@
 extends: spelling
 message: "Did you really mean '%s'?"
+link: https://wiki.qt.io/Qt_Documentation_Rules#Language
 level: error
 # Case-insensitive Qt terms live in config/dictionaries/qt.{dic,aff}. A
 # lowercase entry also accepts its capitalized and all-caps forms.

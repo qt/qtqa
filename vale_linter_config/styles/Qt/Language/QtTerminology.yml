@@ -5,8 +5,8 @@
 # Scoped to text so this doesn't fire inside \c{}/\l{}/code spans, where
 # QtQuick/Qt5 are legitimate identifier fragments (e.g. QtQuick.Controls).
 extends: existence
-message: "Use '%s' — Qt product/module names take a space before the version or word (see S7, Qt Terms and Concepts)."
-link: https://wiki.qt.io/Qt_Terms_and_Concepts
+message: "Use '%s' — Qt product/module names take a space before the version or word."
+link: https://wiki.qt.io/Qt_Documentation_Rules#Sources
 level: warning
 scope: text
 nonword: true

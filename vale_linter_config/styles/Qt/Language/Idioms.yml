@@ -2,7 +2,7 @@
 # audience. Fixed phrase list, not a general idiom detector.
 extends: existence
 message: "'%s' is an idiom; use a literal equivalent for an international audience."
-link: https://wiki.qt.io/Qt_Writing_Guidelines
+link: https://wiki.qt.io/Qt_Documentation_Rules#Language
 level: suggestion
 ignorecase: true
 tokens:

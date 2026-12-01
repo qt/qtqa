@@ -31,7 +31,7 @@
 # a realistic-looking example filename, which is a known residual gap.
 extends: existence
 message: "Wrap the text after '\\inlineimage' in braces: qdoc reads unbraced text as ordinary prose, not alt text."
-link: https://doc.qt.io/qt-6/qdoc-guide-writing.html
+link: https://wiki.qt.io/Qt_Documentation_Rules#Examples_and_images
 level: suggestion
 scope: raw
 nonword: true

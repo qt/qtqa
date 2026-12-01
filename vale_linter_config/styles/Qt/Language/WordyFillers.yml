@@ -6,7 +6,7 @@
 # replacement, same category as Wordiness's existing "a number of: many").
 extends: existence
 message: "'%s' is informal filler; state the point directly."
-link: https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences
+link: https://wiki.qt.io/Qt_Documentation_Rules#Verbose_phrases
 level: suggestion
 ignorecase: true
 tokens:

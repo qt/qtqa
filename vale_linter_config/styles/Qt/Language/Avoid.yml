@@ -1,3 +1,4 @@
+link: https://learn.microsoft.com/en-us/style-guide/word-choice
 extends: Microsoft.Avoid
 tokens-:
   - backend

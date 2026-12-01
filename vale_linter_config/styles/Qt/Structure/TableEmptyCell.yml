@@ -16,8 +16,8 @@
 # match, so it isn't flagged. The rule also can't tell an intentionally blank
 # "Notes"-style column (R55's own documented exception) from a data column.
 extends: existence
-message: "Empty table cell; use 'None' or 'Not applicable' instead of leaving it blank (see R55)."
-link: https://learn.microsoft.com/en-us/style-guide/scannable-content/tables
+message: "Empty table cell; use 'None' or 'Not applicable' instead of leaving it blank."
+link: https://wiki.qt.io/Qt_Documentation_Rules#QDoc_formatting
 level: suggestion
 scope: 'doc(tr:has(> td:empty))'
 nonword: true

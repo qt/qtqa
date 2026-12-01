@@ -8,7 +8,7 @@
 # `[since X]` anywhere else is never recognized, no matter how it got there.
 extends: existence
 message: "QDoc ignores this '[since ...]' clause; it must immediately follow the command: \\value [since X] Name Description."
-link: https://doc.qt.io/qt-6/10-qdoc-commands-tablesandlists.html#value-command
+link: https://wiki.qt.io/Qt_Documentation_Rules#QDoc_formatting
 level: error
 scope: 'text & doc(p)'
 # The accepted vocabulary is matched unanchored against the whole span this rule

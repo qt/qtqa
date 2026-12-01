@@ -33,7 +33,7 @@
 # \image" specifically).
 extends: existence
 message: "Wrap this \\image alt text in braces: unbraced alt text ends at the line break, so qdoc won't read the next line as part of it."
-link: https://doc.qt.io/qt-6/qdoc-guide-writing.html
+link: https://wiki.qt.io/Qt_Documentation_Rules#Examples_and_images
 level: suggestion
 scope: raw
 nonword: true

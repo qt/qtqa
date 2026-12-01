@@ -1,6 +1,6 @@
 extends: capitalization
 message: "Page titles should use title-style capitalization: '%s'."
-link: https://learn.microsoft.com/en-us/style-guide/capitalization
+link: https://wiki.qt.io/Qt_Documentation_Rules#Grammar
 level: warning
 scope: heading.h1
 match: $title

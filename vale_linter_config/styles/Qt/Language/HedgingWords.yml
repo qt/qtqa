@@ -5,7 +5,7 @@
 # as `existence` (flag-only) instead of `substitution` (replace-with).
 extends: existence
 message: "Consider removing '%s' — it adds no information here."
-link: https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences
+link: https://wiki.qt.io/Qt_Documentation_Rules#Hedging_words
 level: suggestion
 ignorecase: true
 nonword: true

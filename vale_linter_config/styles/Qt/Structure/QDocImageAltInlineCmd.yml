@@ -5,7 +5,7 @@
 # fix AltTextFormat.yml and AltTextClassNames.yml already use.
 extends: existence
 message: "Alt text must be plain text; remove the inline QDoc command '%s'."
-link: https://doc.qt.io/qt-6/qdoc-guide-writing.html
+link: https://wiki.qt.io/Qt_Documentation_Rules#Examples_and_images
 level: warning
 scope: raw
 raw:

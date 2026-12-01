@@ -2,8 +2,8 @@
 # word "Example" -- the page is already filed under Examples. Reuses the
 # heading.h1 scope Qt already binds \title to (see Qt.Language.QDocPageTitle).
 extends: existence
-message: "Title repeats '%s'; the page is already an example (see R23)."
-link: https://wiki.qt.io/Writing_Example_Documentation_and_Tutorials
+message: "Title repeats '%s'; the page is already an example."
+link: https://wiki.qt.io/Qt_Documentation_Rules#Examples_and_images
 level: suggestion
 scope: heading.h1
 ignorecase: true

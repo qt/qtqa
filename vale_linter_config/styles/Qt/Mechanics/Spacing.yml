@@ -1,6 +1,6 @@
 extends: existence
 message: "'%s' should have one space."
-link: https://learn.microsoft.com/en-us/style-guide/punctuation/periods
+link: https://wiki.qt.io/Qt_Documentation_Rules#Grammar
 level: error
 nonword: true
 # Same as Microsoft.Spacing, plus exceptions for Qt/NXP product names that

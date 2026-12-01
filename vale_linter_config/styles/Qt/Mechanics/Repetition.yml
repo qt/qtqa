@@ -1,5 +1,6 @@
 extends: repetition
 message: "'%s' is repeated!"
+link: https://wiki.qt.io/Qt_Documentation_Rules#Grammar
 level: error
 alpha: true
 ignorecase: true

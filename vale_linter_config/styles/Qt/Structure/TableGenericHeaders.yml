@@ -6,8 +6,8 @@
 # The previous `scope: raw` version matched any `\li` line, including
 # ordinary list items; this version cannot.
 extends: existence
-message: "Use a specific column header instead of '%s' (see R56)."
-link: https://learn.microsoft.com/en-us/style-guide/scannable-content/tables
+message: "Use a specific column header instead of '%s'."
+link: https://wiki.qt.io/Qt_Documentation_Rules#QDoc_formatting
 level: suggestion
 scope: text & doc(th)
 ignorecase: false

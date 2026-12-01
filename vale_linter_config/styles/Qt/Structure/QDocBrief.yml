@@ -1,6 +1,6 @@
 extends: existence
 message: "Brief descriptions should end with a period."
-link: https://doc.qt.io/qt-6/qdoc-guide-writing.html
+link: https://wiki.qt.io/Qt_Documentation_Rules#API_markup
 level: warning
 # Only the first paragraph of the brief div: the sentence after \brief. Later
 # paragraphs in the div can come from a block command such as \image, whose

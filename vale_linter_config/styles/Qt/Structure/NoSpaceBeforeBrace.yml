@@ -3,8 +3,8 @@
 # 80-column compactness, not a parser requirement. scope: raw sees the
 # original QDoc source, not the converted prose.
 extends: existence
-message: "Prefer '%s' without the space before '{' (see R39)."
-link: https://doc.qt.io/qt-6/qdoc-guide-writing.html
+message: "Prefer '%s' without the space before '{'."
+link: https://wiki.qt.io/Qt_Documentation_Rules#QDoc_formatting
 level: suggestion
 scope: raw
 nonword: true

@@ -1,6 +1,6 @@
 extends: existence
 message: "Use present tense instead of future tense ('%s'). Example: 'returns' not 'will return'."
-link: https://learn.microsoft.com/en-us/style-guide/grammar/verbs
+link: https://wiki.qt.io/Qt_Documentation_Rules#Language
 ignorecase: true
 level: warning
 scope: sentence

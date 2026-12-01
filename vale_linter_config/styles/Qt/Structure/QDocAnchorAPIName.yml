@@ -1,6 +1,6 @@
 extends: existence
 message: "Use a topic name instead of the API identifier '%s' in \\target or \\keyword."
-link: https://doc.qt.io/qt-6/qdoc-guide-writing.html
+link: https://wiki.qt.io/Qt_Documentation_Rules#API_markup
 level: warning
 scope: meta.anchor
 raw:

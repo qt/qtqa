@@ -6,7 +6,7 @@
 # \inlineimage is not checked here.
 extends: existence
 message: "Add alt text for image '%s'."
-link: https://doc.qt.io/qt-6/qdoc-guide-writing.html
+link: https://wiki.qt.io/Qt_Documentation_Rules#Examples_and_images
 level: warning
 scope: raw
 # A raw multi-word match silently never fires when the sentence holds a Vocab

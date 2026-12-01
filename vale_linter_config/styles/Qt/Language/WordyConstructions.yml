@@ -3,8 +3,8 @@
 # substituted -- "causes the crash to occur" -> "causes the crash", not a
 # literal string swap.
 extends: existence
-message: "'%s' is wordy; drop the redundant clause (see R2)."
-link: https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences
+message: "'%s' is wordy; drop the redundant clause."
+link: https://wiki.qt.io/Qt_Documentation_Rules#Language
 level: suggestion
 ignorecase: true
 # vocab: false -- without it, this rule silently never fires under the real

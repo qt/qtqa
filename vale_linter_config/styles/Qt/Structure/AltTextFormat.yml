@@ -12,7 +12,7 @@
 # multi-entry raw list and an unanchored $ don't work in this Vale build.
 extends: existence
 message: "Alt text should start with a capital letter and have no trailing period: '%s'."
-link: https://doc.qt.io/qt-6/qdoc-guide-writing.html
+link: https://wiki.qt.io/Qt_Documentation_Rules#Examples_and_images
 level: warning
 scope: raw
 nonword: true
