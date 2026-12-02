@@ -11,36 +11,16 @@ The directory includes two config files, a set of rules, and a
 vocabulary list:
 
 - `.vale-qdoc.ini` — for linting QDoc source files (.qdoc, .qdocinc,
-  .qml, .cpp). Requires a Vale build with QDoc parser support; see
-  step 1 below.
-- `.vale.ini` — for linting generated HTML output. Works with the
-  standard Vale release.
+  .qml, .cpp). Requires Vale 3.18 or later.
+- `.vale.ini` — for linting generated HTML output.
 
 Follow these steps to get started:
 
 1. Install Vale:
 
-   - To lint QDoc sources (.qdoc, .qdocinc, .qml, .cpp), you need a
-     Vale build with QDoc parser support. As of this writing, no
-     tagged release — neither from https://github.com/veshivas/vale/releases
-     nor from https://github.com/vale-cli/vale/releases — reliably
-     passes the QDoc functional probe below (for example, fork release
-     v3.15.1-qdoc predates the `text.class.brief` scope that
-     `Qt.Structure.QDocBrief` now uses). Build from source instead:
-
-     ```
-     git clone --branch v3 https://github.com/vale-cli/vale.git
-     cd vale
-     CGO_ENABLED=1 go build -o ~/.local/bin/vale ./cmd/vale
-     ```
-
-     Requires a Go toolchain and a C compiler (`CGO_ENABLED=1` is
-     needed for the tree-sitter parsers). Always verify a binary
-     before relying on it — see step 3.
-
-   - To lint generated HTML only, install the standard Vale release
-     from a package manager or from
-     https://vale.sh/docs/vale-cli/installation/.
+   Install Vale 3.18 or later from a package manager or from
+   https://vale.sh/docs/vale-cli/installation/. Vale supports QDoc
+   sources (.qdoc, .qdocinc, .qml, .cpp) natively since version 3.18.
 
 2. Run `vale sync` from this directory to download the packages listed
    in the config. This downloads the Microsoft style guide rules. Run
@@ -55,17 +35,6 @@ Follow these steps to get started:
 
 3. Run `vale ls-config` to verify Vale finds the config. You should see
    the config printed in JSON format.
-
-   For QDoc sources, also confirm the binary actually has working QDoc
-   parser support (a plain `--version` string is not a reliable
-   indicator — see step 1):
-
-   ```
-   vale --config=.vale-qdoc.ini --output=line tests/QDocBrief.qdoc | grep Qt.Structure.QDocBrief
-   ```
-
-   If this prints no output, the binary does not have QDoc parser
-   support and QDoc sources will silently lint as plain text.
 
 4. Run Vale against your files:
 
@@ -130,22 +99,33 @@ The `vale-pre-commit` script is a pre-commit hook that lints only the
 lines changed in a commit, so pre-existing issues in untouched parts of
 a file do not block your work. It covers:
 
-- `.qdoc`, `.qdocinc`, `.qml` — linted directly via Vale.
-- `.cpp`, `.h`, `.cc`, `.cxx` — only the `/*!...*/` doc-comment blocks
-  that contain changed lines are linted.
+- `.qdoc`, `.qdocinc`, `.qml`: Vale lints the whole file.
+- `.cpp`, `.h`, `.cc`, `.cxx`: Vale lints only the `/*!...*/`
+  doc-comment blocks that contain changed lines. Vale never sees code,
+  `//` comments, or other `/* */` comments.
 
-For single-line edits, filtering is column-precise: a pre-existing
-warning at the start of a line is not reported if only the end of that
-line was changed.
+The hook doesn't raise alerts of its own. It runs Vale on the files and
+then drops the alerts that don't concern the commit, using
+`git diff --cached` to find what changed.
 
-The hook blocks the commit on warnings, errors, and suggestions.
+For edits that replace one line with one line, filtering is
+column-precise: a pre-existing warning at the start of a line is not
+reported if only the end of that line was changed. When several adjacent
+lines change together, or lines are added, every column of those lines
+counts as changed.
+
+`Qt.Mechanics.LineLength` is reported only for a changed line that was
+within 80 columns before the edit, or is new. Editing a line that was
+already too long doesn't report it again.
+
+The hook blocks the commit on errors and warnings. It reports suggestions
+but doesn't block on them.
 You can bypass it with `git commit --no-verify`.
 
 ### Requirements
 
-The hook requires a Vale build with QDoc parser support, as described
-in step 1 above. It resolves the binary and config path in this
-order, using the first one that resolves:
+The hook requires Vale 3.18 or later. It resolves the binary and config
+path in this order, using the first one that resolves:
 
 1. `~/.vale-qdoc-agent.json` — `vale_qdoc_bin` / `vale_config_path`
    fields, if present.

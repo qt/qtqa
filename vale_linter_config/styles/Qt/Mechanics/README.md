@@ -45,8 +45,9 @@ require moving its script). `LineLength.tengo` guards two defects found
 during development: routing the check through `extends: existence` let a
 standalone vocabulary term suppress a match (46% recall over `doc/src`), and
 Tengo's `len()` counts bytes, so a line with a multi-byte character measured
-long and false-positived. See `tests/run-linelength-test.sh` and
-`tests/LineLength.qdoc` for the regression coverage.
+long and false-positived. `LineLength.test.yml` covers both: a long line
+containing an accepted vocabulary term must still be flagged, and a line of
+80 columns that is over 80 bytes must not be.
 
 ## Sources
 
@@ -61,7 +62,12 @@ long and false-positived. See `tests/run-linelength-test.sh` and
 
 ## Tests
 
-`tests/LineLength.qdoc` + `tests/run-linelength-test.sh`. `Spacing`,
-`Spelling`, and `Repetition` are covered indirectly through the general
-`.qdoc` fixtures under `tests/` (e.g. `tests/QtSpellingTest.qdoc`) rather than
-a dedicated two-way EXPECT-FLAG harness.
+Each rule has a `<Rule>.test.yml` file next to its definition, run with Vale's
+own test runner:
+
+```
+vale --config=.vale-qdoc-test.ini test
+```
+
+`.vale-qdoc-test.ini` turns on every `Qt.*` rule, including the ones left off
+in `.vale-qdoc.ini`, so `Underfilled` is tested too.

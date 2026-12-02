@@ -12,6 +12,10 @@
 # at the start of a line is not reported if only the end of that line changed.
 # Multi-line hunks and pure additions treat all columns as new.
 #
+# Qt.Mechanics.LineLength is reported only for a changed line that was
+# within 80 columns before the change, or did not exist. Editing a line that
+# was already too long does not report it.
+#
 # Exit codes and severity:
 #
 #   error, warning  ->  reported, exit 1 (commit blocked)
@@ -27,10 +31,7 @@
 # If Vale fails to run at all (unloadable config, missing StylesPath), the
 # hook prints the reason and exits 0. A broken linter must not block commits.
 #
-# Requires a QDoc-aware Vale build: an upstream vale-cli/vale release, a
-# veshivas/vale fork release, or a build of vale-cli/vale branch v3. See
-# skill-vale-qdoc-lint for how to obtain and verify one. A stock Vale does
-# not understand .qdoc/.qdocinc files and produces incorrect results.
+# Requires Vale 3.18 or later, which supports QDoc sources natively.
 #
 # Requires `vale sync` to have been run against the config:
 #
@@ -57,7 +58,7 @@
 #
 # Installation (run once from the repository root):
 #
-#   ln -sf ../../vale_linter_config/vale-pre-commit .git/hooks/pre-commit-vale
+#   ln -sf ../../vale_linter_config/vale-pre-commit .git/hooks/pre-commit
 #
 # To chain with the existing clang-format pre-commit hook, add this line at
 # the top of .git/hooks/pre-commit (before any early exits):
@@ -65,13 +66,14 @@
 #   "$(git rev-parse --show-toplevel)/vale_linter_config/vale-pre-commit" || exit 1
 #
 # Environment variables (all optional if ~/.vale-qdoc-agent.json is present):
-#   VALE_QDOC_BIN      Path to a Vale build with QDoc parser support.
+#   VALE_QDOC_BIN      Path to the Vale binary.
 #   VALE_CONFIG_PATH   Path to the .vale-qdoc.ini config file.
 #
 # Resolution order for each value:
 #   1. ~/.vale-qdoc-agent.json  (vale_qdoc_bin / vale_config_path fields)
 #   2. Environment variable     (VALE_QDOC_BIN / VALE_CONFIG_PATH)
-#   3. Error — warn and exit 1
+#   3. Binary only: the vale found on PATH
+#   4. Error — warn and exit 1
 
 REPO_ROOT=$(git rev-parse --show-toplevel)
 if command -v cygpath >/dev/null 2>&1; then
@@ -161,6 +163,7 @@ Usage:
     python3 script.py repo_root vale_bin vale_config [qdoc_files...] -- [cpp_files...]
 """
 import sys, os, re, json, subprocess, tempfile, pathlib
+from collections import namedtuple
 
 
 class ValeError(Exception):
@@ -169,53 +172,138 @@ class ValeError(Exception):
 
 # ── Diff parsing ──────────────────────────────────────────────────────────────
 
-def get_changed_regions(filepath):
-    """
-    Return a dict mapping line_number (1-indexed) -> (col_start, col_end).
+# What changed on one new-file line.
+#   spans     [(first_col, last_col), ...] of added text and deletion points
+#             (1-based, inclusive), or None when the whole line has to be
+#             treated as new.
+#   old_text  the line before the change, or None when it has no
+#             counterpart in the old file. Filled in by get_changed_regions.
+Change = namedtuple('Change', 'spans old_text')
+WHOLE_LINE = Change(None, None)
 
-    Uses --word-diff=porcelain so that each output line ending in ~ corresponds
-    to one new-file line. A line is recorded as (1, None) — all columns — when
-    it contains at least one added word token (a line starting with '+' that is
-    not the diff file header). Pure deletions produce no new-file line and are
-    ignored.
-    """
-    result = subprocess.run(
-        ['git', 'diff', '--cached', '--word-diff=porcelain', '-U0', '--', filepath],
-        capture_output=True, text=True
-    )
+LINE_LENGTH_CHECK = 'Qt.Mechanics.LineLength'
+LINE_LENGTH_LIMIT = 80  # MAX in styles/config/scripts/LineLength.tengo
 
+HUNK_RE = re.compile(r'^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@')
+
+
+def parse_changed_regions(diff_text):
+    """
+    Return {line_number (1-indexed): Change} for the new-file lines in the
+    output of `git diff --word-diff=porcelain -U0`.
+
+    With -U0 every new line in a hunk is a changed line. Column ranges are
+    only recovered for a hunk that pairs one old line with one new line,
+    where the porcelain tokens (' ' unchanged, '+' added, '-' removed, '~'
+    end of line) are known to belong to that single line. In a larger hunk
+    git diffs the old and new text as one stream and a '~' can fall inside a
+    removed run, so the tokens cannot be attributed to lines; every new line
+    of such a hunk, and every pure addition, is recorded as WHOLE_LINE.
+    """
     regions = {}
-    current_line = None
-    line_has_change = False
+    pending = None  # new line number of an exact hunk still being read
+    spans, col = [], 1
 
-    for line in result.stdout.splitlines():
-        if line.startswith('@@'):
-            m = re.search(r'\+(\d+)(?:,(\d+))?', line)
-            if m:
-                count = int(m.group(2)) if m.group(2) is not None else 1
-                current_line = int(m.group(1)) if count > 0 else None
-            else:
-                current_line = None
-            line_has_change = False
+    for line in diff_text.splitlines():
+        m = HUNK_RE.match(line)
+        if m:
+            old_count = 1 if m.group(1) is None else int(m.group(1))
+            start = int(m.group(2))
+            new_count = 1 if m.group(3) is None else int(m.group(3))
+            for lineno in range(start, start + new_count):
+                regions[lineno] = WHOLE_LINE
+            pending = start if (old_count == 1 and new_count == 1) else None
+            spans, col = [], 1
+        elif pending is None or line.startswith('\\'):
+            continue  # file header, other hunks, "\ No newline at end of file"
         elif line == '~':
-            if current_line is not None and line_has_change:
-                regions[current_line] = (1, None)
-            if current_line is not None:
-                current_line += 1
-            line_has_change = False
-        elif line.startswith('+') and not line.startswith('+++'):
-            line_has_change = True
+            regions[pending] = Change(spans, None)
+            pending = None
+        else:
+            text = line[1:]
+            if line.startswith('+'):
+                if text:
+                    spans.append((col, col + len(text) - 1))
+                col += len(text)
+            elif line.startswith('-'):
+                # Mark the junction so an alert caused by the removal, such as
+                # two words that now repeat, still counts as changed.
+                spans.append((max(col - 1, 1), col))
+            else:
+                col += len(text)
 
     return regions
 
 
-def in_changed_region(lineno, colno, regions):
-    if lineno not in regions:
+def parse_old_lines(diff_text):
+    """
+    Return {new line_number: old line text or None} from the output of
+    `git diff -U0` (not word-diff, which hides changes to whitespace).
+
+    When a hunk replaces as many lines as it adds, the lines pair up in
+    order. Otherwise, such as when a paragraph is rewrapped, a new line is
+    paired only with an identical old line of the same hunk, and is None
+    when there is none.
+    """
+    old_lines = {}
+    hunks = []
+    for line in diff_text.splitlines():
+        m = HUNK_RE.match(line)
+        if m:
+            hunks.append((int(m.group(2)), [], []))
+        elif hunks and line.startswith('-'):
+            hunks[-1][1].append(line[1:])
+        elif hunks and line.startswith('+'):
+            hunks[-1][2].append(line[1:])
+
+    for start, old, new in hunks:
+        for i, text in enumerate(new):
+            if len(old) == len(new):
+                old_lines[start + i] = old[i]
+            else:
+                old_lines[start + i] = text if text in old else None
+    return old_lines
+
+
+def git_diff(filepath, *args):
+    return subprocess.run(
+        ['git', 'diff', '--cached', '-U0', *args, '--', filepath],
+        capture_output=True, text=True, encoding='utf-8', errors='replace'
+    ).stdout
+
+
+def get_changed_regions(filepath):
+    """Return {line_number: Change} for the staged changes to filepath."""
+    regions = parse_changed_regions(git_diff(filepath, '--word-diff=porcelain'))
+    old_lines = parse_old_lines(git_diff(filepath))
+    return {ln: change._replace(old_text=old_lines.get(ln))
+            for ln, change in regions.items()}
+
+
+def was_within_limit(change):
+    """Whether the line fitted in LINE_LENGTH_LIMIT columns before the edit."""
+    return change.old_text is None or len(change.old_text) <= LINE_LENGTH_LIMIT
+
+
+def alert_is_in_change(alert, regions):
+    """
+    Whether a Vale alert concerns text that was added or changed.
+
+    An alert counts when its span overlaps a changed span. LineLength is
+    about the whole line, so it counts when the changed line was within the
+    limit before, whatever columns the edit touched. A line that was
+    already too long is not reported again.
+    """
+    lineno, colno, _, check, _ = alert_fields(alert)
+    change = regions.get(lineno)
+    if change is None:
         return False
-    col_start, col_end = regions[lineno]
-    if col_end is not None and col_start > col_end:
-        return False  # empty range
-    return colno >= col_start and (col_end is None or colno <= col_end)
+    if check == LINE_LENGTH_CHECK:
+        return was_within_limit(change)
+    if change.spans is None:
+        return True
+    last = (alert.get('Span') or [colno])[-1]
+    return any(first <= last and colno <= end for first, end in change.spans)
 
 
 # ── Vale output parsing ───────────────────────────────────────────────────────
@@ -298,7 +386,7 @@ def filter_alerts(vale_data, file_regions):
         regions = file_regions.get(canon, {})
         for alert in alerts or []:
             lineno, colno, severity, check, message = alert_fields(alert)
-            if in_changed_region(lineno, colno, regions):
+            if alert_is_in_change(alert, regions):
                 results.append((severity,
                                 format_alert(filepath, lineno, colno,
                                              severity, check, message)))
@@ -372,7 +460,7 @@ def process_cpp_files(vale_bin, vale_config, cpp_files):
             for alerts in vale_data.values():
                 for alert in alerts or []:
                     lineno, colno, severity, check, message = alert_fields(alert)
-                    if in_changed_region(lineno, colno, tmp_regions):
+                    if alert_is_in_change(alert, tmp_regions):
                         results.append((severity,
                                         format_alert(cpp_file, lineno, colno,
                                                      severity, check, message)))
@@ -434,7 +522,8 @@ def main():
     sys.exit(0)
 
 
-main()
+if __name__ == '__main__':
+    main()
 PYEOF
 
 # Probe each candidate by actually running it rather than relying on command -v
