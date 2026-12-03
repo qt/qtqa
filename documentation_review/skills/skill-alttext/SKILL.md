@@ -423,10 +423,11 @@ git clone --depth 1 https://code.qt.io/qt/{repo}.git /tmp/{repo}
 # Then use Read tool on /tmp/{repo}/examples/.../doc/images/{filename}
 ```
 
-**Method 3 - Gerrit raw file API:**
+**Method 3 - Fetch the patch set over git (ssh):**
 ```bash
-# For files in the patch itself
-curl -s "https://codereview.qt-project.org/changes/{change-id}/revisions/current/files/{encoded-path}/content" | base64 -d
+# For files in the patch itself. Never use the Gerrit web/REST API.
+git fetch gerrit refs/changes/{last2}/{change-number}/{patchset}
+git show FETCH_HEAD:{path} > /tmp/{filename}
 ```
 
 **If ALL methods fail:**

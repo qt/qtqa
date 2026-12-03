@@ -30,29 +30,31 @@ load their own skills, fetch patches, and verify their own output.**
    - Match task to agent (see Dispatch Rules below)
    - Determine output format (doc-diff default, or gerrit/codereview/plain)
 
-2. **Fetch patch via Gerrit REST API (MANDATORY for Gerrit URLs)**
+2. **Fetch patch via the Gerrit MCP server (MANDATORY for Gerrit URLs)**
 
-   **NEVER use WebFetch for Gerrit.** Always use `curl` on the REST API:
-   ```bash
-   # Metadata (subject, branch, status):
-   curl -s "https://codereview.qt-project.org/changes/qt%2F{repo}~{id}/detail" \
-     | tail -n +2 | python3 -c "import sys,json; ..."
+   **Gerrit is accessed ONLY through the Gerrit MCP tools.** Never reach
+   codereview.qt-project.org over the web: no `curl`/`wget` on the REST
+   API, no WebFetch, no browser. Anonymous REST access returns 403 anyway.
 
-   # Commit message:
-   curl -s "https://codereview.qt-project.org/changes/qt%2F{repo}~{id}/revisions/current/commit" \
-     | tail -n +2 | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('message',''))"
+   ```
+   # Load the tools first if they are deferred:
+   ToolSearch "select:mcp__<gerrit-server>__gerrit_get_change,mcp__<gerrit-server>__gerrit_get_reviews"
 
-   # File list:
-   curl -s "https://codereview.qt-project.org/changes/qt%2F{repo}~{id}/revisions/current/files" \
-     | tail -n +2 | python3 -c "import sys,json; ..."
+   # Metadata, commit message, file list and diffs in one call
+   # (pass the bare change number, e.g. "794255"):
+   gerrit_get_change  change: "{id}"  diff_files: ["*"]
+   # Large files: request them by name, or page with diff_hunks.
 
-   # Per-file diff (URL-encode the path):
-   curl -s "https://codereview.qt-project.org/changes/qt%2F{repo}~{id}/revisions/current/files/{url_encoded_path}/diff" \
-     | tail -n +2 | python3 -c "..."
+   # Existing review comments and votes:
+   gerrit_get_reviews  change: "{id}"
    ```
 
-   **Run metadata + file list + commit message in parallel** (single
-   message, multiple Bash calls). Then fetch per-file diffs.
+   Need the full proposed file? Fetch the patch set over git (ssh), not
+   HTTP: `git fetch gerrit refs/changes/{last2}/{id}/{ps}` then
+   `git show FETCH_HEAD:{path}`.
+
+   If the Gerrit MCP tools are missing or fail, STOP and tell the user.
+   Do not fall back to web access.
 
 3. **Pre-verify (ONLY if needed)**
    - **Bug report** (if commit has Task-number/Fixes): Fetch via MCP,
@@ -93,7 +95,7 @@ load their own skills, fetch patches, and verify their own output.**
 
 ### Pre-Flight Check (before dispatch)
 
-- [ ] Patch fetched via `curl` on Gerrit REST API (NEVER WebFetch)
+- [ ] Patch fetched via the Gerrit MCP tools (NEVER curl, WebFetch, or browser)
 - [ ] Bug report fetched if commit has Task-number (MCP -> note)
 - [ ] Image paths verified if patch has `\image`
 - [ ] `model: "claude-opus-4-7"` specified

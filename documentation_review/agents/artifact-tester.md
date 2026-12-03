@@ -67,10 +67,10 @@ path or a Gerrit change.
 Read the artifact file(s) directly.
 
 ### Gerrit change (adds/modifies a skill or agent)
-Fetch via the REST API (strip the )]}' prefix with tail -n +2):
-  curl -s ".../changes/<id>/revisions/current/files" | tail -n +2 | ...
-  curl -s ".../changes/<id>/revisions/current/files/<enc-path>/diff" | tail -n +2 | ...
-Read the full proposed file, not just the diff.
+Fetch with the Gerrit MCP tools ONLY (never curl, WebFetch, or a browser):
+  gerrit_get_change  change: "<id>"  diff_files: ["*"]
+Read the full proposed file, not just the diff. Get it over git (ssh):
+  git fetch gerrit refs/changes/<last2>/<id>/<ps> && git show FETCH_HEAD:<path>
 
 ## Step 2: Load skills (MANDATORY)
 

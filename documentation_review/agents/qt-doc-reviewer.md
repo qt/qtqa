@@ -79,26 +79,19 @@ Skip to Step 3.
 
 ### Gerrit URLs (only if diff not provided)
 
-If given a Gerrit URL without a diff, fetch via `curl` on the REST API.
-**NEVER use WebFetch for Gerrit** — it hits token limits and is unreliable.
+If given a Gerrit URL without a diff, fetch it with the Gerrit MCP tools
+ONLY. **Never access codereview.qt-project.org over the web** (no curl,
+wget, WebFetch, or browser). Anonymous REST access returns 403.
 
-```bash
-# Extract project and change ID from URL
-# URL: https://codereview.qt-project.org/c/qt/qtfoo/+/123456
-# project=qtfoo, id=123456
-
-# Metadata:
-curl -s "https://codereview.qt-project.org/changes/qt%2Fqtfoo~123456/detail" | tail -n +2
-
-# Commit message:
-curl -s "https://codereview.qt-project.org/changes/qt%2Fqtfoo~123456/revisions/current/commit" | tail -n +2
-
-# File list:
-curl -s "https://codereview.qt-project.org/changes/qt%2Fqtfoo~123456/revisions/current/files" | tail -n +2
-
-# Per-file diff (URL-encode the file path):
-curl -s "https://codereview.qt-project.org/changes/qt%2Fqtfoo~123456/revisions/current/files/path%2Fto%2Ffile.qdoc/diff" | tail -n +2
 ```
+# URL: https://codereview.qt-project.org/c/qt/qtfoo/+/123456  -> id=123456
+# Load the tools with ToolSearch if they are deferred, then:
+gerrit_get_change   change: "123456"  diff_files: ["*"]   # metadata, message, files, diffs
+gerrit_get_reviews  change: "123456"                       # existing comments and votes
+```
+
+If the Gerrit MCP tools are unavailable, stop and report it. Do not fall
+back to web access.
 
 Then **read the source file** at the repo path for full context.
 
