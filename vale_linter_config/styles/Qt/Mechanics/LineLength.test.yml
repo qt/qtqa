@@ -126,3 +126,142 @@
         This documentation paragraph deliberately runs on well past the eighty column limit for testing purposes.
     */
   contains: Qt.Mechanics.LineLength
+
+- name: stays silent on a long \\l line whose URL cannot fit
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Short line under the limit.
+
+        See \l{https://doc.qt.io/qt-6/some/very/long/path/that/goes/on/and/on/and/on/forever/index.html}{the Qt documentation}.
+    */
+  absent:
+    - Qt.Mechanics.LineLength
+
+- name: stays silent on a long \\fn signature
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Short line under the limit.
+
+        \fn QList<QString> Foo::someVeryLongFunctionName(const QString &firstArgument, int secondArgument)
+    */
+  absent:
+    - Qt.Mechanics.LineLength
+
+- name: stays silent on a long \\property line
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Short line under the limit.
+
+        \property Foo::someVeryLongPropertyName : QList<QVariantMap> with a long trailing description text
+    */
+  absent:
+    - Qt.Mechanics.LineLength
+
+- name: stays silent on a long \\section1 title
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Short line under the limit.
+
+        \section1 A section title that is deliberately longer than the eighty column limit
+    */
+  absent:
+    - Qt.Mechanics.LineLength
+
+- name: stays silent on a long \\target line
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Short line under the limit.
+
+        \target some-very-long-target-name another-very-long-target-name-that-goes-past-the-limit
+    */
+  absent:
+    - Qt.Mechanics.LineLength
+
+- name: stays silent on a long \\image line
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Short line under the limit.
+
+        \image some/long/path/to/an/image/directory/screenshot-of-the-widget.png "Alt text"
+    */
+  absent:
+    - Qt.Mechanics.LineLength
+
+- name: stays silent on a long \\snippet line
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Short line under the limit.
+
+        \snippet some/long/path/to/the/snippets/directory/main-snippet-file.cpp snippet-tag-name
+    */
+  absent:
+    - Qt.Mechanics.LineLength
+
+- name: stays silent on a long \\include line
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Short line under the limit.
+
+        \include some/long/path/to/the/included/directory/shared-content-file.qdocinc more
+    */
+  absent:
+    - Qt.Mechanics.LineLength
+
+- name: stays silent on a long line inside a \\raw block
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Short line under the limit.
+
+        \raw
+            <table><tr><td>A long row of raw HTML markup that runs well past the limit</td></tr></table>
+        \endraw
+    */
+  absent:
+    - Qt.Mechanics.LineLength
+
+- name: flags a \l line with a mid-length URL that can be wrapped
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        See the docs for details: \l{https://doc.qt.io/qt-6/index.html}{the Qt documentation}.
+    */
+  contains: Qt.Mechanics.LineLength

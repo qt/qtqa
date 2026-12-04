@@ -43,14 +43,46 @@ in_doc := false
 // command on its line (`\li \code`); the line holding the opener or the
 // closer is still measured, since the rest of it is doc markup. The block
 // set mirrors opens_code() in QDocImplicitLink.tengo; keep them in sync.
-CODE_END := {"code": "endcode", "badcode": "endcode", "qml": "endqml"}
+// \raw and \html hold verbatim markup, so they are exempt as well.
+CODE_END := {"code": "endcode", "badcode": "endcode", "qml": "endqml",
+             "raw": "endraw", "html": "endhtml"}
 code_end := ""
 
 // The verbatim-block closer a line opens ("endcode" for `\code`), or "".
 opens_code := func(line) {
-    found := text.re_find("\\\\(code|badcode|qml)\\b", line, 1)
+    found := text.re_find("\\\\(code|badcode|qml|raw|html)\\b", line, 1)
     if is_undefined(found) { return "" }
     return CODE_END[found[0][1].text]
+}
+
+// Commands whose arguments must stay on one line, so QDoc cannot read a
+// wrapped version. A long line that starts with one of them is exempt.
+SINGLE_LINE := ["fn", "property", "title", "section1", "section2",
+                "section3", "section4", "page", "target", "image",
+                "inlineimage", "snippet", "include", "quotefromfile"]
+
+is_single_line_cmd := func(line) {
+    found := text.re_find("^\\s*\\\\([a-z0-9]+)\\b", line, 1)
+    if is_undefined(found) { return false }
+    cmd := found[0][1].text
+    for c in SINGLE_LINE {
+        if c == cmd { return true }
+    }
+    return false
+}
+
+// A line that holds a token no wrap can fit, such as a long URL in
+// \l{https://...}{text}, cannot be fixed by wrapping. Tokens are split on
+// whitespace, so text inside braces, which QDoc lets wrap, still counts as
+// breakable.
+has_unwrappable_token := func(line) {
+    indent := len(line) - len(text.trim_left(line, " \t"))
+    for tok in text.fields(line) {
+        if len(tok) + indent > MAX && indent + runelen(tok) > MAX {
+            return true
+        }
+    }
+    return false
 }
 
 lines := text.split(scope, "\n")
@@ -65,7 +97,9 @@ for line in lines {
     } else if in_doc && !in_code {
         code_end = opens_code(line)
     }
-    if in_doc && !in_code && n > MAX && !is_comment(line) && runelen(line) > MAX {
+    if in_doc && !in_code && n > MAX && !is_comment(line) &&
+        !is_single_line_cmd(line) && runelen(line) > MAX &&
+        !has_unwrappable_token(line) {
         matches = append(matches, {begin: offset, end: offset + n})
     }
     if in_doc && text.contains(line, "*/") { in_doc = false; code_end = "" }
