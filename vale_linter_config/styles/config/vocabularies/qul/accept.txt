@@ -15,4 +15,4 @@ Zynq
 bpp
 Gerda
 Nuvoton
-qmlproject
+QmlProject

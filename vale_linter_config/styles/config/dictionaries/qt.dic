@@ -1,4 +1,4 @@
-277
+281
 accessor/PS
 addon/PS
 affector/PS
@@ -29,6 +29,7 @@ chainload/P
 clangd/P
 codec/PS
 codegen/P
+codepoint/PS
 colormap/P
 combobox/P
 compilable/P
@@ -63,10 +64,13 @@ emplace/P
 emplaced/P
 endianness/P
 enum/PS
+extralight
 fallthrough/P
 fixit/PS
 fixup/P
 flickable/P
+fontcompiler/P
+fontmap/PS
 foveation/P
 framebuffer/PS
 framegraph/PS
@@ -161,7 +165,7 @@ qrc/P
 randomize/P
 randomizer/P
 rasterization/P
-rasterize/P
+rasterize/PS
 rasterized/P
 rasterizer/P
 rasterizing/P
