@@ -48,7 +48,6 @@ own header comment for the file it originally moved from.
 | `Qt.Structure.TableEmptyCell` | No blank table/list cell (best-effort, see [Known gaps](#known-gaps) below) | `existence`, `scope: raw` |
 | `Qt.Structure.TableGenericHeaders` | `\header` cells aren't generic labels like "Name"/"Value" | `existence`, `scope: text & doc(th)` |
 | `Qt.Structure.AltTextFormat` | Alt text starts with a capital letter, no trailing period | `existence`, `scope: raw` |
-| `Qt.Structure.AltTextClassNames` | Alt text uses a generic UI term instead of a Qt class name (`Button` instead of `QPushButton`) | `existence`, `scope: raw` |
 | `Qt.Structure.InlineImageAltBraces` | `\inlineimage` alt text is wrapped in `{...}` (qdoc reads unbraced text as ordinary prose, not alt text) | `existence`, `scope: raw` |
 | `Qt.Structure.ImageAltTextContinuation` | Unbraced `\image` alt text doesn't spill onto a continuation line (qdoc only reads the same line; multi-line alt text needs `{...}`) | `existence`, `scope: raw` |
 | `Qt.Structure.ExampleTitleRepetition` | Example/tutorial titles don't repeat the word "Example" | `existence`, `scope: heading.h1` |
