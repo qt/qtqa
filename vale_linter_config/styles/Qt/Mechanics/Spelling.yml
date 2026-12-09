@@ -15,3 +15,6 @@ filters:
   # Ignore Qt C++ API names: Q followed by an uppercase letter then more letters
   # (e.g. QSettings, QDir, QQmlEngine, QNetworkAccessManager).
   - '\bQ[A-Z][a-zA-Z]+\b'
+  # Ignore lowercase-q function names: q followed by an uppercase letter then
+  # more letters or digits (e.g. qScopeGuard, qMakeSignalSpy).
+  - '\bq[A-Z][a-zA-Z0-9]+\b'

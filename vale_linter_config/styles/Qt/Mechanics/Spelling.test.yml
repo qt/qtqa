@@ -20,3 +20,27 @@
     */
   absent:
     - Qt.Mechanics.Spelling
+
+- name: stays silent on lowercase-q function names
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Call qScopeGuard() or qMakeArray() to create the object.
+    */
+  absent:
+    - Qt.Mechanics.Spelling
+
+- name: stays silent on API names that contain digits
+  format: qdoc
+  input: |
+    /*!
+        \page t.html
+        \title T
+
+        Use QAsn1Element, StrictRfc7578, RFC2822Date, and QLatin1StringView.
+    */
+  absent:
+    - Qt.Mechanics.Spelling
