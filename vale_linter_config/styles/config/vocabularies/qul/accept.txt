@@ -15,7 +15,7 @@ Zynq
 bpp
 Gerda
 Nuvoton
-QmlProject
+(?:QmlProject|qmlproject)
 [Qq]mlprojectexporter
 qmlinterfacegenerator
 qmltocpp
