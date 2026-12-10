@@ -263,7 +263,6 @@ qreal
 qscxmlc
 qtgrpcgen
 qtlottieviewer
-qtwasmserver
 qtwaylandscanner
 rcc
 reflog
