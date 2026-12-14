@@ -354,6 +354,9 @@ tst_Bic::tst_Bic(const char *appFilePath)
     bic.addBlacklistedClass(QLatin1String("QTest::*"));
     bic.addBlacklistedClass(QLatin1String("QJSListForInIterator"));
     bic.addBlacklistedClass(QLatin1String("QJSListForOfIterator"));
+    bic.addBlacklistedClass(QLatin1String("QAccessibleViewportInterface"));
+    /* Intentional addition of QMenu::resizeEvent() in a patch release */
+    bic.addBlacklistedClass(QLatin1String("QMenu"));
 }
 
 void tst_Bic::initTestCase()
