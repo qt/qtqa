@@ -357,6 +357,9 @@ tst_Bic::tst_Bic(const char *appFilePath)
     bic.addBlacklistedClass(QLatin1String("QAccessibleViewportInterface"));
     /* Intentional addition of QMenu::resizeEvent() in a patch release */
     bic.addBlacklistedClass(QLatin1String("QMenu"));
+    /* Private q20 backports added in a patch release */
+    bic.addBlacklistedClass(QLatin1String("q20::ranges::Advance"));
+    bic.addBlacklistedClass(QLatin1String("q20::ranges::Distance"));
 }
 
 void tst_Bic::initTestCase()
